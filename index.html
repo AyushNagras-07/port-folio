@@ -1,0 +1,1134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ayush Nagras | Data Engineer & Backend Systems</title>
+    <meta name="description" content="Portfolio of Ayush Nagras — Data Engineering specialist with hands-on experience building ETL pipelines, distributed data processing workflows (PySpark, Airflow), and scalable enterprise backend systems.">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%2307090e' stroke='%2338bdf8' stroke-width='2'/%3E%3Cpath d='M16 6 L26 23 L6 23 Z' fill='none' stroke='%2310b981' stroke-width='2.2' stroke-linejoin='round'/%3E%3Ccircle cx='16' cy='14' r='3.2' fill='%2338bdf8'/%3E%3C/svg%3E">
+    <meta name="theme-color" content="#07090e">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Background Canvas for Interactive Data Stream Effect -->
+    <canvas id="data-stream-canvas"></canvas>
+
+    <!-- Ambient Glow Orbs -->
+    <div class="ambient-glow glow-1"></div>
+    <div class="ambient-glow glow-2"></div>
+
+    <!-- Navigation Header -->
+    <header class="navbar-wrapper">
+        <nav class="navbar">
+            <a href="#hero" class="nav-brand">
+                <span class="brand-bracket">&lt;</span>
+                <span class="brand-name">AYUSH</span>
+                <span class="brand-role">.DATA_ENG</span>
+                <span class="brand-bracket">/&gt;</span>
+                <span class="pulse-indicator" title="System Operational"></span>
+            </a>
+
+            <button class="mobile-toggle" id="mobile-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <div class="nav-menu" id="nav-menu">
+                <ul class="nav-list">
+                    <li><a href="#about" class="nav-link"><i class="fa-solid fa-microchip"></i> System</a></li>
+                    <li><a href="#experience" class="nav-link"><i class="fa-solid fa-briefcase"></i> Experience</a></li>
+                    <li><a href="#architecture" class="nav-link"><i class="fa-solid fa-network-wired"></i> Architecture</a></li>
+                    <li><a href="#projects" class="nav-link"><i class="fa-solid fa-diagram-project"></i> Pipelines</a></li>
+                    <li><a href="#skills" class="nav-link"><i class="fa-solid fa-server"></i> Stack</a></li>
+                    <li><a href="#credentials" class="nav-link"><i class="fa-solid fa-certificate"></i> Credentials</a></li>
+                    <li><a href="#contact" class="nav-link"><i class="fa-solid fa-terminal"></i> Connect</a></li>
+                </ul>
+                <div class="nav-cta">
+                    <a href="Ayush_Nagras_Resume.pdf" download="Ayush_Nagras_Resume.pdf" class="btn btn-outline btn-sm">
+                        <i class="fa-solid fa-file-arrow-down"></i> Resume
+                    </a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="hero" class="hero-section">
+            <div class="container hero-container">
+                <div class="hero-content">
+                    <div class="telemetry-badge">
+                        <span class="badge-dot"></span>
+                        <span class="badge-text">STATUS: BACKEND ENG INTERN @ BYNRY INC.</span>
+                    </div>
+
+                    <h1 class="hero-title">
+                        Architecting Scalable <span class="gradient-text">ETL Pipelines</span> & Distributed Data Systems
+                    </h1>
+
+                    <p class="hero-subtitle">
+                        Hi, I'm <strong class="text-highlight">Ayush Nagras</strong>. A Data Engineering-focused engineer building production-grade workflows with <strong class="tech-tag">PySpark</strong>, <strong class="tech-tag">Apache Airflow</strong>, <strong class="tech-tag">PostgreSQL</strong>, and <strong class="tech-tag">AWS</strong>. Experienced in data ingestion, deduplication, workflow orchestration, and high-concurrency database optimization.
+                    </p>
+
+                    <div class="typewriter-container">
+                        <span class="prompt-symbol">&gt;</span>
+                        <span id="typewriter-text" class="typewriter-text"></span>
+                        <span class="typewriter-cursor">|</span>
+                    </div>
+
+                    <div class="hero-actions">
+                        <a href="#projects" class="btn btn-primary">
+                            <i class="fa-solid fa-diagram-project"></i> View Pipelines
+                        </a>
+                        <a href="Ayush_Nagras_Resume.pdf" target="_blank" class="btn btn-glass">
+                            <i class="fa-regular fa-file-pdf"></i> View Resume
+                        </a>
+                        <a href="#contact" class="btn btn-secondary">
+                            <i class="fa-solid fa-paper-plane"></i> Let's Connect
+                        </a>
+                    </div>
+
+                    <div class="social-strip">
+                        <a href="https://github.com/AyushNagras-07" target="_blank" rel="noopener noreferrer" class="social-pill" title="GitHub Profile">
+                            <i class="fa-brands fa-github"></i> <span>GitHub</span>
+                        </a>
+                        <a href="https://www.linkedin.com/in/ayush-nagras-b726822a3" target="_blank" rel="noopener noreferrer" class="social-pill" title="LinkedIn Profile">
+                            <i class="fa-brands fa-linkedin"></i> <span>LinkedIn</span>
+                        </a>
+                        <a href="https://leetcode.com/wsBKTxARVI" target="_blank" rel="noopener noreferrer" class="social-pill" title="LeetCode Profile">
+                            <i class="fa-solid fa-code"></i> <span>LeetCode (250+)</span>
+                        </a>
+                        <a href="mailto:ayushnagrascr@gmail.com" class="social-pill" title="Direct Email">
+                            <i class="fa-solid fa-envelope"></i> <span>ayushnagrascr@gmail.com</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Interactive Data Engine Terminal -->
+                <div class="hero-terminal-wrapper">
+                    <div class="terminal-card">
+                        <div class="terminal-bar">
+                            <div class="terminal-controls">
+                                <span class="win-btn win-red"></span>
+                                <span class="win-btn win-yellow"></span>
+                                <span class="win-btn win-green"></span>
+                            </div>
+                            <div class="terminal-title">
+                                <i class="fa-solid fa-terminal"></i> ayush@data-node-01: ~/pipeline-orch
+                            </div>
+                            <div class="terminal-status">
+                                <span class="status-live">● DAG RUNNING</span>
+                            </div>
+                        </div>
+
+                        <div class="terminal-body" id="interactive-terminal">
+                            <div class="term-line output-accent">=== DATA ENGINEERING CONTROL CONSOLE v2.6.4 ===</div>
+                            <div class="term-line output-muted">Type <span class="cmd-hint">'help'</span> or click the quick action chips below.</div>
+                            <div class="term-line">
+                                <span class="term-prompt">ayush@node-01:~$</span> <span class="term-command">cat system_profile.json</span>
+                            </div>
+                            <div class="term-json">
+{
+  <span class="json-key">"engineer"</span>: <span class="json-val">"Ayush Nagras"</span>,
+  <span class="json-key">"education"</span>: <span class="json-val">"B.Tech (E&TC) @ MITAOE | CGPA: 8.55"</span>,
+  <span class="json-key">"current_role"</span>: <span class="json-val">"Backend Engineering Intern @ Bynry Inc."</span>,
+  <span class="json-key">"core_focus"</span>: [<span class="json-val">"ETL Pipelines"</span>, <span class="json-val">"Distributed PySpark"</span>, <span class="json-val">"Airflow"</span>, <span class="json-val">"AWS"</span>],
+  <span class="json-key">"records_processed"</span>: <span class="json-val">"150k+ social & utility data"</span>,
+  <span class="json-key">"query_optimization"</span>: <span class="json-val">"-0.5s avg execution time reduction"</span>
+}</div>
+                            <div id="term-history"></div>
+                            <div class="term-input-row">
+                                <span class="term-prompt">ayush@node-01:~$</span>
+                                <input type="text" id="term-input" class="term-input" autocomplete="off" spellcheck="false" placeholder="Type a command (e.g. 'airflow', 'skills', 'experience', 'help')...">
+                            </div>
+                        </div>
+
+                        <div class="terminal-chips">
+                            <span class="chip-label">Quick Commands:</span>
+                            <button class="term-chip" data-cmd="airflow status">airflow status</button>
+                            <button class="term-chip" data-cmd="cat skills">cat skills</button>
+                            <button class="term-chip" data-cmd="cat experience">cat experience</button>
+                            <button class="term-chip" data-cmd="clear">clear</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Live Telemetry / Metrics Bar -->
+        <section class="metrics-bar">
+            <div class="container">
+                <div class="metrics-grid">
+                    <div class="metric-card" data-tilt>
+                        <div class="metric-icon"><i class="fa-solid fa-users-gear"></i></div>
+                        <div class="metric-number" data-target="40000" data-suffix="+">30k-40k+</div>
+                        <div class="metric-label">Utility Accounts Supported</div>
+                        <div class="metric-detail">Bynry Inc. Production Billing Systems</div>
+                    </div>
+
+                    <div class="metric-card" data-tilt>
+                        <div class="metric-icon"><i class="fa-solid fa-bolt"></i></div>
+                        <div class="metric-number" data-target="150000" data-suffix="+">150k+</div>
+                        <div class="metric-label">Records Processed & Cleansed</div>
+                        <div class="metric-detail">Automated PySpark Distributed Workflows</div>
+                    </div>
+
+                    <div class="metric-card" data-tilt>
+                        <div class="metric-icon"><i class="fa-solid fa-stopwatch-20"></i></div>
+                        <div class="metric-number" data-target="0.5" data-decimal="1" data-prefix="-" data-suffix="s">-0.5s</div>
+                        <div class="metric-label">Query Latency Reduced</div>
+                        <div class="metric-detail">High-traffic Billing Endpoints</div>
+                    </div>
+
+                    <div class="metric-card" data-tilt>
+                        <div class="metric-icon"><i class="fa-solid fa-laptop-code"></i></div>
+                        <div class="metric-number" data-target="250" data-suffix="+">250+</div>
+                        <div class="metric-label">Coding Problems Solved</div>
+                        <div class="metric-detail">LeetCode, CodeChef & HackerRank</div>
+                    </div>
+
+                    <div class="metric-card" data-tilt>
+                        <div class="metric-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+                        <div class="metric-number" data-target="8.55" data-decimal="2">8.55</div>
+                        <div class="metric-label">Academic CGPA</div>
+                        <div class="metric-detail">MIT Academy of Engineering, Pune</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About / Engineering Philosophy Section -->
+        <section id="about" class="section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag"><i class="fa-solid fa-microchip"></i> SYSTEM ARCHITECTURE</span>
+                    <h2 class="section-title">Engineering Reliable Data Foundations</h2>
+                    <p class="section-desc">
+                        From designing resilient Airflow DAGs to optimizing SQL queries across high-volume production tables, I bridge the gap between software engineering and big data analytics.
+                    </p>
+                </div>
+
+                <div class="about-grid">
+                    <div class="card glass-card about-intro-card">
+                        <div class="card-glow"></div>
+                        <div class="badge-role">DATA ENGINEERING PROFILE</div>
+                        <h3>Ayush Pravin Nagras</h3>
+                        <p class="lead-text">
+                            B.Tech student in Electronics and Telecommunication Engineering at <strong>MIT Academy of Engineering, Pune (2023 – 2027)</strong> with a strong <strong>8.55 CGPA</strong> and proven experience in production software and distributed pipelines.
+                        </p>
+                        <p>
+                            Currently working as a <strong>Backend Engineering Intern at Bynry Inc.</strong>, where I develop production billing workflows, activity logs, and high-performance database queries for 30k-40k+ live utility accounts.
+                        </p>
+
+                        <div class="about-highlights-list">
+                            <div class="highlight-item">
+                                <i class="fa-solid fa-shield-halved"></i>
+                                <div>
+                                    <strong>Idempotent & Fault-Tolerant Pipelines</strong>
+                                    <span>Built DAG-level dependency management, automated retries, and data validation preventing corrupted records.</span>
+                                </div>
+                            </div>
+                            <div class="highlight-item">
+                                <i class="fa-solid fa-gauge-high"></i>
+                                <div>
+                                    <strong>Performance Tuning & Query Optimization</strong>
+                                    <span>Replaced sluggish raw queries with optimized Django ORM and partitioned Parquet datasets, slicing 0.5s–5s off execution times.</span>
+                                </div>
+                            </div>
+                            <div class="highlight-item">
+                                <i class="fa-solid fa-cloud-arrow-up"></i>
+                                <div>
+                                    <strong>Cloud Ingestion & Modern Lake Architecture</strong>
+                                    <span>Automated multi-batch ingestion into AWS S3, PySpark transformations, and downstream PostgreSQL loads.</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="education-block">
+                            <div class="edu-header">
+                                <i class="fa-solid fa-school"></i>
+                                <div>
+                                    <h4>MIT Academy of Engineering, Pune</h4>
+                                    <span>B.Tech in Electronics & Telecommunication Engineering (2023 – 2027)</span>
+                                </div>
+                                <span class="cgpa-badge">CGPA: 8.55</span>
+                            </div>
+                            <div class="coursework-tags">
+                                <span class="mini-tag">Data Structures & Algorithms</span>
+                                <span class="mini-tag">DBMS</span>
+                                <span class="mini-tag">Cloud Computing</span>
+                                <span class="mini-tag">Machine Learning</span>
+                                <span class="mini-tag">OOPs</span>
+                                <span class="mini-tag">IoT</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="about-stats-panel">
+                        <div class="card glass-card pipeline-capabilities-card">
+                            <div class="card-glow"></div>
+                            <h3><i class="fa-solid fa-sliders"></i> Engineering Pillars</h3>
+                            <div class="capability-bars">
+                                <div class="cap-item">
+                                    <div class="cap-header">
+                                        <span>ETL & Pipeline Orchestration (Airflow, Cron, DAGs)</span>
+                                        <span>95%</span>
+                                    </div>
+                                    <div class="cap-bar"><div class="cap-progress" style="width: 95%;"></div></div>
+                                </div>
+
+                                <div class="cap-item">
+                                    <div class="cap-header">
+                                        <span>Distributed Processing (PySpark, Spark, Pandas)</span>
+                                        <span>90%</span>
+                                    </div>
+                                    <div class="cap-bar"><div class="cap-progress" style="width: 90%;"></div></div>
+                                </div>
+
+                                <div class="cap-item">
+                                    <div class="cap-header">
+                                        <span>Database Architecture & SQL Optimization (Postgres, MySQL)</span>
+                                        <span>92%</span>
+                                    </div>
+                                    <div class="cap-bar"><div class="cap-progress" style="width: 92%;"></div></div>
+                                </div>
+
+                                <div class="cap-item">
+                                    <div class="cap-header">
+                                        <span>Backend APIs & ORM Engineering (Django, REST, Python)</span>
+                                        <span>90%</span>
+                                    </div>
+                                    <div class="cap-bar"><div class="cap-progress" style="width: 90%;"></div></div>
+                                </div>
+
+                                <div class="cap-item">
+                                    <div class="cap-header">
+                                        <span>Cloud & Big Data Infrastructure (AWS S3, EC2, Linux)</span>
+                                        <span>86%</span>
+                                    </div>
+                                    <div class="cap-bar"><div class="cap-progress" style="width: 86%;"></div></div>
+                                </div>
+                            </div>
+
+                            <div class="quick-facts">
+                                <div class="qfact">
+                                    <span class="qfact-val"><i class="fa-solid fa-location-dot"></i> Pune, India</span>
+                                    <span class="qfact-label">Location Base</span>
+                                </div>
+                                <div class="qfact">
+                                    <span class="qfact-val status-avail">Available</span>
+                                    <span class="qfact-label">Data Engineering Roles</span>
+                                </div>
+                                <div class="qfact">
+                                    <span class="qfact-val">Class Rep (CR)</span>
+                                    <span class="qfact-label">Leadership</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Data Flow Principles Card -->
+                        <div class="card glass-card architecture-principles">
+                            <div class="card-glow"></div>
+                            <h3><i class="fa-solid fa-layer-group"></i> Pipeline Core Principles</h3>
+                            <div class="principles-grid">
+                                <div class="principle-pill">
+                                    <i class="fa-solid fa-arrows-rotate"></i>
+                                    <strong>Idempotency</strong>
+                                    <span>Safe to replay failed DAG runs without duplicates</span>
+                                </div>
+                                <div class="principle-pill">
+                                    <i class="fa-solid fa-filter-circle-dollar"></i>
+                                    <strong>Schema Validation</strong>
+                                    <span>Cut malformed records early at boundary layers</span>
+                                </div>
+                                <div class="principle-pill">
+                                    <i class="fa-solid fa-boxes-stacked"></i>
+                                    <strong>Partitioning</strong>
+                                    <span>Columnar Parquet storage for 5x fast OLAP queries</span>
+                                </div>
+                                <div class="principle-pill">
+                                    <i class="fa-solid fa-heart-pulse"></i>
+                                    <strong>Observability</strong>
+                                    <span>Activity logs, telemetry, and automated retry logic</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Work Experience Section -->
+        <section id="experience" class="section section-dark">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag"><i class="fa-solid fa-briefcase"></i> INDUSTRY TRACK RECORD</span>
+                    <h2 class="section-title">Work Experience</h2>
+                    <p class="section-desc">
+                        Delivering production features on mission-critical, data-intensive systems for thousands of active business accounts.
+                    </p>
+                </div>
+
+                <div class="timeline-container">
+                    <div class="timeline-line"></div>
+
+                    <!-- Bynry Inc Experience Card -->
+                    <div class="timeline-item">
+                        <div class="timeline-dot">
+                            <i class="fa-solid fa-bolt"></i>
+                        </div>
+                        <div class="timeline-card card glass-card">
+                            <div class="timeline-header">
+                                <div class="company-badge-wrap">
+                                    <div class="company-logo">
+                                        <i class="fa-solid fa-building-shield"></i>
+                                    </div>
+                                    <div>
+                                        <h3 class="role-title">Backend Engineering Intern</h3>
+                                        <div class="company-name">
+                                            <span class="text-brand">Bynry Inc.</span> • Pune, India
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="role-period">
+                                    <span class="period-pill"><i class="fa-regular fa-calendar-check"></i> May 2026 – Present</span>
+                                    <span class="status-live-pill">CURRENT PRODUCTION</span>
+                                </div>
+                            </div>
+
+                            <p class="role-overview">
+                                Developing and enhancing production backend features for enterprise utility management systems handling large-scale billing and accounting pipelines. Collaborating with senior engineers on scalable backend architecture, database optimization, and high-reliability API workflows.
+                            </p>
+
+                            <div class="impact-metrics-row">
+                                <div class="impact-metric">
+                                    <span class="impact-number">30k–40k+</span>
+                                    <span class="impact-desc">Utility Accounts Handled in Production</span>
+                                </div>
+                                <div class="impact-metric">
+                                    <span class="impact-number">-0.5s</span>
+                                    <span class="impact-desc">Query Latency Reduced in Billing APIs</span>
+                                </div>
+                                <div class="impact-metric">
+                                    <span class="impact-number">100+</span>
+                                    <span class="impact-desc">Backend Defects Debugged & Resolved</span>
+                                </div>
+                            </div>
+
+                            <h4 class="duties-heading"><i class="fa-solid fa-list-check"></i> Key Engineering Contributions:</h4>
+                            <ul class="duties-list">
+                                <li>
+                                    <i class="fa-solid fa-check"></i>
+                                    <span>Built and shipped <strong>Activity Logs</strong> and <strong>Billing module</strong> features, including dynamic <strong>Billing Templates</strong> and high-volume <strong>Printing & Distribution workflows</strong> supporting <strong>30,000–40,000+</strong> utility accounts in production.</span>
+                                </li>
+                                <li>
+                                    <i class="fa-solid fa-check"></i>
+                                    <span>Replaced inefficient raw SQL queries with optimized <strong>Django ORM implementations</strong> (utilizing select_related, prefetch_related, and indexed aggregation), slashing average query execution time by <strong>0.5 sec</strong> across high-traffic billing endpoints.</span>
+                                </li>
+                                <li>
+                                    <i class="fa-solid fa-check"></i>
+                                    <span>Debugged and resolved <strong>100+ production backend defects</strong> through automated unit tests, strict data schema validation, and thorough code reviews to ensure system reliability across enterprise scenarios.</span>
+                                </li>
+                                <li>
+                                    <i class="fa-solid fa-check"></i>
+                                    <span>Collaborated closely with senior architects to evaluate implementation strategies and deliver scalable, maintainable RESTful services using <strong>Django REST Framework</strong> and <strong>PostgreSQL</strong>.</span>
+                                </li>
+                            </ul>
+
+                            <div class="tech-stack-pills">
+                                <span class="stack-badge"><i class="fa-brands fa-python"></i> Python</span>
+                                <span class="stack-badge"><i class="fa-solid fa-layer-group"></i> Django</span>
+                                <span class="stack-badge"><i class="fa-solid fa-network-wired"></i> Django REST Framework</span>
+                                <span class="stack-badge"><i class="fa-solid fa-database"></i> PostgreSQL</span>
+                                <span class="stack-badge"><i class="fa-solid fa-bolt-lightning"></i> Django ORM</span>
+                                <span class="stack-badge"><i class="fa-solid fa-file-invoice-dollar"></i> Utility Billing Systems</span>
+                                <span class="stack-badge"><i class="fa-brands fa-git-alt"></i> Git & Code Review</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive Pipeline Architecture Simulator (MIND-BLOWING DEMO) -->
+        <section id="architecture" class="section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag"><i class="fa-solid fa-network-wired"></i> INTERACTIVE ARCHITECTURE</span>
+                    <h2 class="section-title">Live Data Pipeline Simulator</h2>
+                    <p class="section-desc">
+                        Experience how data moves across my end-to-end distributed pipelines. Click <strong>"Trigger Pipeline Run"</strong> to simulate ingestion, PySpark transformation, deduplication, and loading into PostgreSQL & Parquet.
+                    </p>
+                </div>
+
+                <div class="card glass-card pipeline-sim-container">
+                    <div class="sim-toolbar">
+                        <div class="sim-left">
+                            <span class="sim-dot live-dot"></span>
+                            <span class="sim-status" id="pipeline-status-text">PIPELINE IDLE: READY FOR EXECUTION</span>
+                        </div>
+                        <div class="sim-right">
+                            <button id="trigger-pipeline-btn" class="btn btn-primary btn-sm">
+                                <i class="fa-solid fa-play"></i> Trigger Pipeline Run
+                            </button>
+                            <button id="reset-pipeline-btn" class="btn btn-outline btn-sm">
+                                <i class="fa-solid fa-rotate-left"></i> Reset
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Flow Diagram of Nodes -->
+                    <div class="pipeline-dag-view">
+                        <!-- Node 1: Ingestion Sources -->
+                        <div class="dag-node" id="node-sources">
+                            <div class="node-icon"><i class="fa-solid fa-cloud-arrow-down"></i></div>
+                            <div class="node-label">1. Data Sources</div>
+                            <div class="node-tech">REST APIs • S3 • IoT</div>
+                            <div class="node-badge" id="badge-sources">Ready</div>
+                        </div>
+
+                        <div class="dag-connector">
+                            <div class="dag-line" id="line-1">
+                                <div class="dag-packet"></div>
+                            </div>
+                            <span class="connector-label">Raw Batch</span>
+                        </div>
+
+                        <!-- Node 2: Orchestration (Airflow) -->
+                        <div class="dag-node" id="node-airflow">
+                            <div class="node-icon"><i class="fa-solid fa-wind"></i></div>
+                            <div class="node-label">2. Orchestrator</div>
+                            <div class="node-tech">Apache Airflow DAG</div>
+                            <div class="node-badge" id="badge-airflow">Scheduled</div>
+                        </div>
+
+                        <div class="dag-connector">
+                            <div class="dag-line" id="line-2">
+                                <div class="dag-packet"></div>
+                            </div>
+                            <span class="connector-label">FileSensor</span>
+                        </div>
+
+                        <!-- Node 3: PySpark Distributed Processing -->
+                        <div class="dag-node" id="node-pyspark">
+                            <div class="node-icon"><i class="fa-solid fa-fire-flame-curved"></i></div>
+                            <div class="node-label">3. PySpark Engine</div>
+                            <div class="node-tech">Cleansing • Deduplication</div>
+                            <div class="node-badge" id="badge-pyspark">Idle</div>
+                        </div>
+
+                        <div class="dag-connector">
+                            <div class="dag-line" id="line-3">
+                                <div class="dag-packet"></div>
+                            </div>
+                            <span class="connector-label">Partitioned</span>
+                        </div>
+
+                        <!-- Node 4: Storage & Data Warehouse -->
+                        <div class="dag-node" id="node-warehouse">
+                            <div class="node-icon"><i class="fa-solid fa-database"></i></div>
+                            <div class="node-label">4. Warehouse / Lake</div>
+                            <div class="node-tech">PostgreSQL • Parquet S3</div>
+                            <div class="node-badge" id="badge-warehouse">Standing By</div>
+                        </div>
+
+                        <div class="dag-connector">
+                            <div class="dag-line" id="line-4">
+                                <div class="dag-packet"></div>
+                            </div>
+                            <span class="connector-label">SQL / OLAP</span>
+                        </div>
+
+                        <!-- Node 5: Downstream Consumer / Analytics -->
+                        <div class="dag-node" id="node-analytics">
+                            <div class="node-icon"><i class="fa-solid fa-chart-line"></i></div>
+                            <div class="node-label">5. Consumers</div>
+                            <div class="node-tech">Billing APIs • Dashboards</div>
+                            <div class="node-badge" id="badge-analytics">Connected</div>
+                        </div>
+                    </div>
+
+                    <!-- Pipeline Live Telemetry Output -->
+                    <div class="pipeline-telemetry">
+                        <div class="telemetry-header">
+                            <span><i class="fa-solid fa-clock"></i> REAL-TIME DAG EXECUTION LOGS</span>
+                            <span class="log-clear" id="clear-sim-logs">Clear Logs</span>
+                        </div>
+                        <div class="telemetry-log-window" id="sim-log-stream">
+                            <div class="sim-log-row"><span class="log-time">[SYSTEM]</span> Airflow Scheduler listening on master node... All workers idle. Click 'Trigger Pipeline Run' to start batch run #DE-2026.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section (ETL & Big Data Pipelines) -->
+        <section id="projects" class="section section-dark">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag"><i class="fa-solid fa-diagram-project"></i> ENGINEERED PIPELINES</span>
+                    <h2 class="section-title">Production & Distributed Projects</h2>
+                    <p class="section-desc">
+                        End-to-end data pipelines engineered for scalability, data deduplication, fault tolerance, and columnar analytics.
+                    </p>
+                </div>
+
+                <div class="projects-grid">
+                    <!-- Project 1: Airflow-Based Producer-Consumer ETL Pipeline -->
+                    <div class="card glass-card project-card featured-project">
+                        <div class="card-glow"></div>
+                        <div class="project-header">
+                            <div class="project-type-badge"><i class="fa-solid fa-wind"></i> AIRFLOW ORCHESTRATION</div>
+                            <a href="https://github.com/AyushNagras-07" target="_blank" rel="noopener noreferrer" class="project-external-link" title="View Source on GitHub">
+                                <i class="fa-brands fa-github"></i>
+                            </a>
+                        </div>
+
+                        <h3 class="project-title">Airflow-Based Producer–Consumer ETL Pipeline</h3>
+                        <p class="project-summary">
+                            Architected an automated end-to-end batch ETL system implementing a robust producer–consumer architecture across scheduled runs with dependency management, automated retries, and distributed transformations.
+                        </p>
+
+                        <div class="project-highlights">
+                            <div class="ph-item">
+                                <i class="fa-solid fa-check-circle"></i>
+                                <span><strong>AWS S3 & API Ingestion:</strong> Automated batch extraction from external APIs into AWS S3 data lake, processing 150+ records per batch across 30+ scheduled runs.</span>
+                            </div>
+                            <div class="ph-item">
+                                <i class="fa-solid fa-check-circle"></i>
+                                <span><strong>Distributed PySpark Validation:</strong> Executed distributed data cleaning, schema validation, and malformed record segregation using PySpark and Pandas prior to loading.</span>
+                            </div>
+                            <div class="ph-item">
+                                <i class="fa-solid fa-check-circle"></i>
+                                <span><strong>Idempotency & Retries:</strong> Configured DAG-level dependency management, FileSensors, and idempotent upserts to PostgreSQL, eliminating manual re-runs on network or transient failures.</span>
+                            </div>
+                            <div class="ph-item">
+                                <i class="fa-solid fa-check-circle"></i>
+                                <span><strong>Efficiency Gain:</strong> Eliminated manual daily ingestion protocols, slashing operational hands-on maintenance time by <strong>10–15 minutes</strong> daily.</span>
+                            </div>
+                        </div>
+
+                        <div class="project-metrics-chips">
+                            <span class="p-chip"><i class="fa-solid fa-repeat"></i> 30+ Scheduled Runs</span>
+                            <span class="p-chip"><i class="fa-solid fa-stopwatch"></i> -15m Daily Ops Time</span>
+                            <span class="p-chip"><i class="fa-solid fa-shield"></i> 100% Idempotent</span>
+                        </div>
+
+                        <div class="project-tech-list">
+                            <span class="tech-item"><i class="fa-solid fa-wind"></i> Apache Airflow</span>
+                            <span class="tech-item"><i class="fa-solid fa-fire"></i> PySpark</span>
+                            <span class="tech-item"><i class="fa-brands fa-aws"></i> AWS S3</span>
+                            <span class="tech-item"><i class="fa-solid fa-database"></i> PostgreSQL</span>
+                            <span class="tech-item"><i class="fa-brands fa-python"></i> Python</span>
+                        </div>
+
+                        <div class="project-footer">
+                            <a href="https://github.com/AyushNagras-07" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
+                                <i class="fa-brands fa-github"></i> Repository
+                            </a>
+                            <span class="arch-badge">Producer-Consumer Pattern</span>
+                        </div>
+                    </div>
+
+                    <!-- Project 2: Social Media Analytics Data Pipeline -->
+                    <div class="card glass-card project-card">
+                        <div class="card-glow"></div>
+                        <div class="project-header">
+                            <div class="project-type-badge"><i class="fa-solid fa-fire"></i> BIG DATA & PARQUET</div>
+                            <a href="https://github.com/AyushNagras-07" target="_blank" rel="noopener noreferrer" class="project-external-link" title="View Source on GitHub">
+                                <i class="fa-brands fa-github"></i>
+                            </a>
+                        </div>
+
+                        <h3 class="project-title">Social Media Analytics Data Pipeline</h3>
+                        <p class="project-summary">
+                            Engineered an end-to-end distributed data pipeline processing over 150k+ structured and semi-structured social media data streams for high-speed downstream analytics and reporting.
+                        </p>
+
+                        <div class="project-highlights">
+                            <div class="ph-item">
+                                <i class="fa-solid fa-check-circle"></i>
+                                <span><strong>150k+ Records Ingested:</strong> Ingested, validated, and normalized high-volume unstructured and semi-structured JSON records.</span>
+                            </div>
+                            <div class="ph-item">
+                                <i class="fa-solid fa-check-circle"></i>
+                                <span><strong>30–35% Deduplication via PySpark:</strong> Designed distributed transformation jobs that identified duplicates and cleansed dirty attributes at scale.</span>
+                            </div>
+                            <div class="ph-item">
+                                <i class="fa-solid fa-check-circle"></i>
+                                <span><strong>Partitioned Parquet Lake:</strong> Stored processed data in partitioned Parquet and PostgreSQL, cutting downstream analytical query latency by <strong>2–5 seconds</strong>.</span>
+                            </div>
+                            <div class="ph-item">
+                                <i class="fa-solid fa-check-circle"></i>
+                                <span><strong>Airflow Ingestion-to-Load:</strong> Built complete DAG workflow orchestration with comprehensive retry handles, alert notifications, and failure recovery.</span>
+                            </div>
+                        </div>
+
+                        <div class="project-metrics-chips">
+                            <span class="p-chip"><i class="fa-solid fa-database"></i> 150k+ Records</span>
+                            <span class="p-chip"><i class="fa-solid fa-filter"></i> 30-35% Duplicates Cleaned</span>
+                            <span class="p-chip"><i class="fa-solid fa-bolt"></i> 2-5s Query Speedup</span>
+                        </div>
+
+                        <div class="project-tech-list">
+                            <span class="tech-item"><i class="fa-brands fa-python"></i> Python</span>
+                            <span class="tech-item"><i class="fa-solid fa-database"></i> SQL</span>
+                            <span class="tech-item"><i class="fa-solid fa-fire"></i> PySpark</span>
+                            <span class="tech-item"><i class="fa-solid fa-wind"></i> Apache Airflow</span>
+                            <span class="tech-item"><i class="fa-solid fa-table"></i> PostgreSQL</span>
+                            <span class="tech-item"><i class="fa-solid fa-file-code"></i> Parquet</span>
+                        </div>
+
+                        <div class="project-footer">
+                            <a href="https://github.com/AyushNagras-07" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
+                                <i class="fa-brands fa-github"></i> Repository
+                            </a>
+                            <span class="arch-badge">Columnar OLAP Storage</span>
+                        </div>
+                    </div>
+
+                    <!-- Project 3: Neuro-Responsive AI System for Assisted Living -->
+                    <div class="card glass-card project-card">
+                        <div class="card-glow"></div>
+                        <div class="project-header">
+                            <div class="project-type-badge"><i class="fa-solid fa-brain"></i> IOT & SIGNAL PROCESSING</div>
+                            <a href="https://github.com/AyushNagras-07" target="_blank" rel="noopener noreferrer" class="project-external-link" title="View Source on GitHub">
+                                <i class="fa-brands fa-github"></i>
+                            </a>
+                        </div>
+
+                        <h3 class="project-title">Neuro-Responsive AI System for Assisted Living</h3>
+                        <p class="project-summary">
+                            Engineered a multi-sensor biomedical telemetry system acquiring high-frequency physiological signals and feeding them into distributed data pipelines for real-time health analytics.
+                        </p>
+
+                        <div class="project-highlights">
+                            <div class="ph-item">
+                                <i class="fa-solid fa-check-circle"></i>
+                                <span><strong>Multi-Sensor Acquisition:</strong> Integrated EEG, EMG, ECG, and EOG sensors onto an embedded ESP32 microcontroller architecture.</span>
+                            </div>
+                            <div class="ph-item">
+                                <i class="fa-solid fa-check-circle"></i>
+                                <span><strong>Signal Preprocessing:</strong> Implemented digital bandpass filtering, noise normalization, and statistical feature extraction algorithms.</span>
+                            </div>
+                            <div class="ph-item">
+                                <i class="fa-solid fa-check-circle"></i>
+                                <span><strong>PySpark Streaming Pipeline:</strong> Designed a distributed PySpark workflow for high-throughput biosignal stream analysis and threshold-based alerts.</span>
+                            </div>
+                            <div class="ph-item">
+                                <i class="fa-solid fa-check-circle"></i>
+                                <span><strong>Cross-Modal Data Quality:</strong> Collaborated across sensor modalities to maximize system fault tolerance and signal-to-noise ratio.</span>
+                            </div>
+                        </div>
+
+                        <div class="project-metrics-chips">
+                            <span class="p-chip"><i class="fa-solid fa-microchip"></i> 4 Sensor Modalities</span>
+                            <span class="p-chip"><i class="fa-solid fa-wave-square"></i> Real-time Filtering</span>
+                            <span class="p-chip"><i class="fa-solid fa-fire"></i> PySpark Streaming</span>
+                        </div>
+
+                        <div class="project-tech-list">
+                            <span class="tech-item"><i class="fa-solid fa-microchip"></i> ESP32</span>
+                            <span class="tech-item"><i class="fa-brands fa-python"></i> Python</span>
+                            <span class="tech-item"><i class="fa-solid fa-fire"></i> PySpark</span>
+                            <span class="tech-item"><i class="fa-solid fa-chart-line"></i> Biosignal Processing</span>
+                        </div>
+
+                        <div class="project-footer">
+                            <a href="https://github.com/AyushNagras-07" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
+                                <i class="fa-brands fa-github"></i> Repository
+                            </a>
+                            <span class="arch-badge">Edge IoT to Cloud</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Technical Skills Matrix -->
+        <section id="skills" class="section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag"><i class="fa-solid fa-server"></i> TECHNICAL STACK</span>
+                    <h2 class="section-title">Core Engineering Capabilities</h2>
+                    <p class="section-desc">
+                        A battle-tested skill set across pipeline orchestration, distributed computation, databases, cloud platforms, and backend development.
+                    </p>
+                </div>
+
+                <div class="skills-category-grid">
+                    <!-- Category 1: Data Engineering & Big Data -->
+                    <div class="card glass-card skill-cat-card" data-tilt>
+                        <div class="card-glow"></div>
+                        <div class="cat-icon-title">
+                            <div class="cat-icon"><i class="fa-solid fa-wind"></i></div>
+                            <div>
+                                <h3>Data Engineering</h3>
+                                <span class="cat-subtitle">Orchestration & Distributed Compute</span>
+                            </div>
+                        </div>
+                        <div class="skill-pills-wrap">
+                            <span class="skill-pill highlight"><i class="fa-solid fa-fire"></i> PySpark</span>
+                            <span class="skill-pill highlight"><i class="fa-solid fa-bolt"></i> Apache Spark</span>
+                            <span class="skill-pill highlight"><i class="fa-solid fa-wind"></i> Apache Airflow</span>
+                            <span class="skill-pill">ETL Pipelines</span>
+                            <span class="skill-pill">Data Processing</span>
+                            <span class="skill-pill">Data Validation</span>
+                            <span class="skill-pill">Data Transformation</span>
+                            <span class="skill-pill">Idempotent Loading</span>
+                            <span class="skill-pill">DAG Scheduling</span>
+                        </div>
+                    </div>
+
+                    <!-- Category 2: Databases & Warehousing -->
+                    <div class="card glass-card skill-cat-card" data-tilt>
+                        <div class="card-glow"></div>
+                        <div class="cat-icon-title">
+                            <div class="cat-icon"><i class="fa-solid fa-database"></i></div>
+                            <div>
+                                <h3>Databases & Warehousing</h3>
+                                <span class="cat-subtitle">Relational, Document & Columnar</span>
+                            </div>
+                        </div>
+                        <div class="skill-pills-wrap">
+                            <span class="skill-pill highlight"><i class="fa-solid fa-database"></i> PostgreSQL</span>
+                            <span class="skill-pill highlight"><i class="fa-solid fa-file-excel"></i> Parquet</span>
+                            <span class="skill-pill">MySQL</span>
+                            <span class="skill-pill">MariaDB</span>
+                            <span class="skill-pill">SQLite</span>
+                            <span class="skill-pill">MongoDB</span>
+                            <span class="skill-pill">Data Warehousing Concepts</span>
+                            <span class="skill-pill">Query Optimization</span>
+                            <span class="skill-pill">Partitioning & Indexing</span>
+                        </div>
+                    </div>
+
+                    <!-- Category 3: Cloud & Big Data Platforms -->
+                    <div class="card glass-card skill-cat-card" data-tilt>
+                        <div class="card-glow"></div>
+                        <div class="cat-icon-title">
+                            <div class="cat-icon"><i class="fa-brands fa-aws"></i></div>
+                            <div>
+                                <h3>Cloud & Infrastructure</h3>
+                                <span class="cat-subtitle">AWS, Linux & Distributed Systems</span>
+                            </div>
+                        </div>
+                        <div class="skill-pills-wrap">
+                            <span class="skill-pill highlight"><i class="fa-brands fa-aws"></i> AWS S3</span>
+                            <span class="skill-pill highlight"><i class="fa-brands fa-aws"></i> AWS EC2</span>
+                            <span class="skill-pill highlight"><i class="fa-brands fa-aws"></i> AWS Lambda</span>
+                            <span class="skill-pill">Distributed Data Processing</span>
+                            <span class="skill-pill">Data Lakes</span>
+                            <span class="skill-pill"><i class="fa-brands fa-linux"></i> Linux OS</span>
+                            <span class="skill-pill"><i class="fa-brands fa-git-alt"></i> Git & GitHub</span>
+                            <span class="skill-pill"><i class="fa-solid fa-terminal"></i> Shell / Bash</span>
+                        </div>
+                    </div>
+
+                    <!-- Category 4: Programming Languages -->
+                    <div class="card glass-card skill-cat-card" data-tilt>
+                        <div class="card-glow"></div>
+                        <div class="cat-icon-title">
+                            <div class="cat-icon"><i class="fa-solid fa-code"></i></div>
+                            <div>
+                                <h3>Programming</h3>
+                                <span class="cat-subtitle">Languages & Core Scripting</span>
+                            </div>
+                        </div>
+                        <div class="skill-pills-wrap">
+                            <span class="skill-pill highlight"><i class="fa-brands fa-python"></i> Python (Expert)</span>
+                            <span class="skill-pill highlight"><i class="fa-solid fa-database"></i> SQL (Advanced)</span>
+                            <span class="skill-pill"><i class="fa-brands fa-js"></i> JavaScript (Basics)</span>
+                            <span class="skill-pill">OOP Architecture</span>
+                            <span class="skill-pill">Data Structures & Algorithms</span>
+                        </div>
+                    </div>
+
+                    <!-- Category 5: Data Analysis & Processing -->
+                    <div class="card glass-card skill-cat-card" data-tilt>
+                        <div class="card-glow"></div>
+                        <div class="cat-icon-title">
+                            <div class="cat-icon"><i class="fa-solid fa-chart-pie"></i></div>
+                            <div>
+                                <h3>Data Analysis</h3>
+                                <span class="cat-subtitle">Transformation & Cleansing</span>
+                            </div>
+                        </div>
+                        <div class="skill-pills-wrap">
+                            <span class="skill-pill highlight"><i class="fa-solid fa-table"></i> Pandas</span>
+                            <span class="skill-pill highlight"><i class="fa-solid fa-square-root-variable"></i> NumPy</span>
+                            <span class="skill-pill">DataFrames</span>
+                            <span class="skill-pill">JSON / Semi-Structured</span>
+                            <span class="skill-pill">Deduplication</span>
+                            <span class="skill-pill">Feature Extraction</span>
+                        </div>
+                    </div>
+
+                    <!-- Category 6: Web Backend & APIs -->
+                    <div class="card glass-card skill-cat-card" data-tilt>
+                        <div class="card-glow"></div>
+                        <div class="cat-icon-title">
+                            <div class="cat-icon"><i class="fa-solid fa-network-wired"></i></div>
+                            <div>
+                                <h3>Web & APIs</h3>
+                                <span class="cat-subtitle">Backend Frameworks & Services</span>
+                            </div>
+                        </div>
+                        <div class="skill-pills-wrap">
+                            <span class="skill-pill highlight"><i class="fa-solid fa-layer-group"></i> Django</span>
+                            <span class="skill-pill highlight"><i class="fa-solid fa-gears"></i> Django REST Framework</span>
+                            <span class="skill-pill">REST APIs</span>
+                            <span class="skill-pill">Django ORM</span>
+                            <span class="skill-pill"><i class="fa-brands fa-node-js"></i> Node.js (Basics)</span>
+                            <span class="skill-pill">High-Concurrency Endpoints</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Certifications & Achievements Section -->
+        <section id="credentials" class="section section-dark">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag"><i class="fa-solid fa-award"></i> VERIFIED MERIT</span>
+                    <h2 class="section-title">Certifications & Achievements</h2>
+                    <p class="section-desc">
+                        Continuous commitment to technical mastery, competitive problem solving, and academic leadership.
+                    </p>
+                </div>
+
+                <div class="credentials-grid">
+                    <!-- Credential 1: IBM Data Science -->
+                    <div class="card glass-card cred-card" data-tilt>
+                        <div class="card-glow"></div>
+                        <div class="cred-icon"><i class="fa-solid fa-certificate"></i></div>
+                        <div class="cred-issuer">COURSERA • PROFESSIONAL CERTIFICATION</div>
+                        <h3 class="cred-title">IBM Data Science Professional Certificate</h3>
+                        <p class="cred-desc">
+                            Comprehensive certification covering SQL databases, Python data analysis, predictive pipelines, machine learning, and data visualization.
+                        </p>
+                        <div class="cred-badge"><i class="fa-solid fa-circle-check"></i> Verified Credential</div>
+                    </div>
+
+                    <!-- Credential 2: Kaggle Advanced SQL -->
+                    <div class="card glass-card cred-card" data-tilt>
+                        <div class="card-glow"></div>
+                        <div class="cred-icon"><i class="fa-solid fa-database"></i></div>
+                        <div class="cred-issuer">KAGGLE • SPECIALIZED TRACK</div>
+                        <h3 class="cred-title">Kaggle Advanced SQL</h3>
+                        <p class="cred-desc">
+                            Demonstrated advanced SQL capabilities in complex window functions, common table expressions (CTEs), nested subqueries, and analytical aggregations on big data.
+                        </p>
+                        <div class="cred-badge"><i class="fa-solid fa-circle-check"></i> Verified Credential</div>
+                    </div>
+
+                    <!-- Credential 3: Problem Solving -->
+                    <div class="card glass-card cred-card" data-tilt>
+                        <div class="card-glow"></div>
+                        <div class="cred-icon"><i class="fa-solid fa-code"></i></div>
+                        <div class="cred-issuer">COMPETITIVE PROGRAMMING</div>
+                        <h3 class="cred-title">250+ Algorithmic Problems Solved</h3>
+                        <p class="cred-desc">
+                            Actively solved 250+ data structures and algorithmic challenges across LeetCode, CodeChef, and HackerRank with high consistency.
+                        </p>
+                        <a href="https://leetcode.com/wsBKTxARVI" target="_blank" rel="noopener noreferrer" class="cred-link">
+                            <span>LeetCode Profile</span> <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        </a>
+                    </div>
+
+                    <!-- Credential 4: Class Representative Leadership -->
+                    <div class="card glass-card cred-card" data-tilt>
+                        <div class="card-glow"></div>
+                        <div class="cred-icon"><i class="fa-solid fa-user-shield"></i></div>
+                        <div class="cred-issuer">MITAOE LEADERSHIP</div>
+                        <h3 class="cred-title">Class Representative (CR)</h3>
+                        <p class="cred-desc">
+                            Elected Class Representative at MIT Academy of Engineering, Pune. Serving as primary liaison between faculty, management, and 70+ engineering students.
+                        </p>
+                        <div class="cred-badge"><i class="fa-solid fa-star"></i> Student Leadership</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact & Telemetry Connect Section -->
+        <section id="contact" class="section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag"><i class="fa-solid fa-terminal"></i> TRANSMIT LOGS</span>
+                    <h2 class="section-title">Let’s Connect & Collaborate</h2>
+                    <p class="section-desc">
+                        I’m actively looking for <strong>Data Engineering</strong> and <strong>Backend Engineering</strong> opportunities. Reach out via email, phone, or send a transmission below.
+                    </p>
+                </div>
+
+                <div class="contact-layout">
+                    <div class="contact-info-panel">
+                        <div class="card glass-card info-card">
+                            <div class="card-glow"></div>
+                            <h3>Direct Communication Channels</h3>
+                            <p>Feel free to contact me directly for discussions, internships, or pipeline architecture reviews.</p>
+
+                            <div class="direct-contact-list">
+                                <div class="direct-item" id="copy-email-box">
+                                    <div class="d-icon"><i class="fa-solid fa-envelope"></i></div>
+                                    <div class="d-text">
+                                        <span class="d-label">Email Address</span>
+                                        <a href="mailto:ayushnagrascr@gmail.com" class="d-val">ayushnagrascr@gmail.com</a>
+                                    </div>
+                                    <button class="copy-btn" data-copy="ayushnagrascr@gmail.com" title="Copy Email">
+                                        <i class="fa-regular fa-copy"></i>
+                                    </button>
+                                </div>
+
+                                <div class="direct-item" id="copy-phone-box">
+                                    <div class="d-icon"><i class="fa-solid fa-phone"></i></div>
+                                    <div class="d-text">
+                                        <span class="d-label">Phone Number</span>
+                                        <a href="tel:+918668402958" class="d-val">+91 8668402958</a>
+                                    </div>
+                                    <button class="copy-btn" data-copy="+918668402958" title="Copy Phone">
+                                        <i class="fa-regular fa-copy"></i>
+                                    </button>
+                                </div>
+
+                                <div class="direct-item">
+                                    <div class="d-icon"><i class="fa-brands fa-linkedin"></i></div>
+                                    <div class="d-text">
+                                        <span class="d-label">LinkedIn Profile</span>
+                                        <a href="https://www.linkedin.com/in/ayush-nagras-b726822a3" target="_blank" rel="noopener noreferrer" class="d-val">ayush-nagras-b726822a3</a>
+                                    </div>
+                                    <a href="https://www.linkedin.com/in/ayush-nagras-b726822a3" target="_blank" rel="noopener noreferrer" class="copy-btn" title="Open LinkedIn">
+                                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                                    </a>
+                                </div>
+
+                                <div class="direct-item">
+                                    <div class="d-icon"><i class="fa-solid fa-location-dot"></i></div>
+                                    <div class="d-text">
+                                        <span class="d-label">Location</span>
+                                        <span class="d-val">Pune, Maharashtra, India</span>
+                                    </div>
+                                </div>
+
+                                <div class="direct-item">
+                                    <div class="d-icon"><i class="fa-solid fa-briefcase"></i></div>
+                                    <div class="d-text">
+                                        <span class="d-label">Availability</span>
+                                        <span class="d-val status-live-text">Open to Data Engineering Roles</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="resume-cta-box">
+                                <div class="r-icon"><i class="fa-solid fa-file-pdf"></i></div>
+                                <div>
+                                    <h4>Download Latest Resume</h4>
+                                    <p>Comprehensive overview of ETL pipelines, distributed systems & backend metrics.</p>
+                                </div>
+                                <a href="Ayush_Nagras_Resume.pdf" download="Ayush_Nagras_Resume.pdf" class="btn btn-primary btn-sm">
+                                    <i class="fa-solid fa-download"></i> Download PDF
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Contact Form Card -->
+                    <div class="contact-form-panel">
+                        <div class="card glass-card form-card">
+                            <div class="card-glow"></div>
+                            <div class="form-header">
+                                <div class="form-title">
+                                    <i class="fa-solid fa-satellite-dish"></i> Transmit Message
+                                </div>
+                                <span class="form-security"><i class="fa-solid fa-lock"></i> TLS Encrypted</span>
+                            </div>
+
+                            <form id="contact-form" class="transmission-form">
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="contact-name"><i class="fa-regular fa-user"></i> Your Name</label>
+                                        <input type="text" id="contact-name" name="name" placeholder="Alex Morgan" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="contact-email"><i class="fa-regular fa-envelope"></i> Email Address</label>
+                                        <input type="email" id="contact-email" name="email" placeholder="alex@company.com" required>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="contact-subject"><i class="fa-solid fa-tag"></i> Subject / Role Inquiry</label>
+                                    <input type="text" id="contact-subject" name="subject" placeholder="Data Engineering Internship / Collaboration" required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="contact-message"><i class="fa-regular fa-comment-dots"></i> Message Payload</label>
+                                    <textarea id="contact-message" name="message" rows="5" placeholder="Hi Ayush, we came across your ETL pipeline projects and would like to discuss..." required></textarea>
+                                </div>
+
+                                <button type="submit" id="form-submit-btn" class="btn btn-primary btn-block">
+                                    <span class="btn-text"><i class="fa-solid fa-paper-plane"></i> Transmit Message</span>
+                                    <span class="btn-spinner"><i class="fa-solid fa-circle-notch fa-spin"></i> Transmitting...</span>
+                                </button>
+                            </form>
+
+                            <div id="form-feedback" class="form-feedback"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Site Footer -->
+    <footer class="site-footer">
+        <div class="container footer-container">
+            <div class="footer-left">
+                <a href="#hero" class="footer-brand">
+                    <span class="brand-bracket">&lt;</span>
+                    <span class="brand-name">AYUSH NAGRAS</span>
+                    <span class="brand-bracket">/&gt;</span>
+                </a>
+                <p class="footer-tagline">Architecting robust ETL pipelines, high-volume data streams, and production backend systems.</p>
+            </div>
+
+            <div class="footer-middle">
+                <span class="status-indicator">
+                    <span class="pulse-dot"></span> SYSTEM ONLINE • NODE HEALTH: 100%
+                </span>
+                <div class="footer-links">
+                    <a href="https://github.com/AyushNagras-07" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i> GitHub</a>
+                    <a href="https://www.linkedin.com/in/ayush-nagras-b726822a3" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-linkedin"></i> LinkedIn</a>
+                    <a href="https://leetcode.com/wsBKTxARVI" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-code"></i> LeetCode</a>
+                    <a href="Ayush_Nagras_Resume.pdf" target="_blank"><i class="fa-regular fa-file-pdf"></i> Resume</a>
+                </div>
+            </div>
+
+            <div class="footer-right">
+                <p>&copy; 2026 Ayush Pravin Nagras. All rights reserved.</p>
+                <p class="build-ver">Data Engineering Portfolio • MITAOE Pune</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast Notification for Copy Actions -->
+    <div id="toast" class="toast">
+        <i class="fa-solid fa-circle-check"></i>
+        <span id="toast-text">Copied to clipboard!</span>
+    </div>
+
+    <!-- Scroll to Top Quick Button -->
+    <button id="scroll-top-btn" class="scroll-top-btn" aria-label="Scroll to top">
+        <i class="fa-solid fa-arrow-up"></i>
+    </button>
+
+    <!-- Application Script -->
+    <script src="script.js"></script>
+</body>
+</html>
