@@ -1,15 +1,21 @@
 /**
  * AYUSH NAGRAS — DATA ENGINEERING & BACKEND SYSTEMS PORTFOLIO
- * High-performance interactive data streams, DAG simulator & terminal engine
+ * Interactive data stream mesh, 3D tilt physics, scroll reveal,
+ * dual-mode DAG simulator with GRU risk gauge & CLI control console
  */
 
 document.addEventListener('DOMContentLoaded', () => {
     initDataStreamCanvas();
+    initScrambleText();
+    initScrollProgressAndParallax();
+    initScrollReveal();
+    initCapabilityBars();
+    init3DTiltAndSpotlight();
+    initMagneticButtons();
     initTypewriter();
     initInteractiveTerminal();
     initMetricsCounter();
     initPipelineSimulator();
-    initCardSpotlight();
     initCopyActions();
     initContactForm();
     initNavigation();
@@ -17,21 +23,28 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 /* ==========================================================================
-   1. Data Stream Canvas (Distributed Nodes & Flowing Packets)
+   1. Data Stream Canvas (HiDPI Distributed Nodes & Flowing Packets)
    ========================================================================== */
 function initDataStreamCanvas() {
     const canvas = document.getElementById('data-stream-canvas');
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
-    let width, height;
+    let width = 0;
+    let height = 0;
     let nodes = [];
     let packets = [];
-    const nodeCount = 45;
-    let mouse = { x: null, y: null, radius: 140 };
+    const nodeCount = 50;
+    const mouse = { x: null, y: null, radius: 150 };
 
     function resize() {
-        width = canvas.width = window.innerWidth;
-        height = canvas.height = window.innerHeight;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = width * dpr;
+        canvas.height = height * dpr;
+        canvas.style.width = `${width}px`;
+        canvas.style.height = `${height}px`;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
         createNodes();
     }
 
@@ -39,16 +52,17 @@ function initDataStreamCanvas() {
         constructor() {
             this.x = Math.random() * width;
             this.y = Math.random() * height;
-            this.vx = (Math.random() - 0.5) * 0.6;
-            this.vy = (Math.random() - 0.5) * 0.6;
-            this.radius = Math.random() * 2 + 1.2;
-            this.isHub = Math.random() < 0.15;
-            if (this.isHub) this.radius = 3.5;
+            this.vx = (Math.random() - 0.5) * 0.55;
+            this.vy = (Math.random() - 0.5) * 0.55;
+            this.isHub = Math.random() < 0.16;
+            this.radius = this.isHub ? 3.4 : Math.random() * 1.8 + 1.1;
+            this.pulsePhase = Math.random() * Math.PI * 2;
         }
 
         update() {
             this.x += this.vx;
             this.y += this.vy;
+            this.pulsePhase += 0.04;
 
             if (this.x < 0 || this.x > width) this.vx *= -1;
             if (this.y < 0 || this.y > height) this.vy *= -1;
@@ -56,20 +70,22 @@ function initDataStreamCanvas() {
             if (mouse.x !== null) {
                 const dx = mouse.x - this.x;
                 const dy = mouse.y - this.y;
-                const dist = Math.sqrt(dx * dx + dy * dy);
-                if (dist < mouse.radius) {
+                const dist = Math.hypot(dx, dy);
+                if (dist < mouse.radius && dist > 0) {
                     const angle = Math.atan2(dy, dx);
-                    this.x -= Math.cos(angle) * 1.5;
-                    this.y -= Math.sin(angle) * 1.5;
+                    const force = (1 - dist / mouse.radius) * 1.8;
+                    this.x -= Math.cos(angle) * force;
+                    this.y -= Math.sin(angle) * force;
                 }
             }
         }
 
         draw() {
+            const r = this.isHub ? this.radius + Math.sin(this.pulsePhase) * 0.6 : this.radius;
             ctx.beginPath();
-            ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+            ctx.arc(this.x, this.y, r, 0, Math.PI * 2);
             ctx.fillStyle = this.isHub ? '#10b981' : '#38bdf8';
-            ctx.shadowBlur = this.isHub ? 12 : 6;
+            ctx.shadowBlur = this.isHub ? 14 : 6;
             ctx.shadowColor = this.isHub ? '#10b981' : '#38bdf8';
             ctx.fill();
             ctx.shadowBlur = 0;
@@ -81,8 +97,9 @@ function initDataStreamCanvas() {
             this.from = from;
             this.to = to;
             this.progress = 0;
-            this.speed = Math.random() * 0.015 + 0.008;
-            this.color = Math.random() > 0.4 ? '#38bdf8' : '#10b981';
+            this.speed = Math.random() * 0.016 + 0.008;
+            const palette = ['#38bdf8', '#10b981', '#a855f7'];
+            this.color = palette[Math.floor(Math.random() * palette.length)];
         }
 
         update() {
@@ -93,9 +110,9 @@ function initDataStreamCanvas() {
             const x = this.from.x + (this.to.x - this.from.x) * this.progress;
             const y = this.from.y + (this.to.y - this.from.y) * this.progress;
             ctx.beginPath();
-            ctx.arc(x, y, 2.2, 0, Math.PI * 2);
+            ctx.arc(x, y, 2.4, 0, Math.PI * 2);
             ctx.fillStyle = this.color;
-            ctx.shadowBlur = 8;
+            ctx.shadowBlur = 10;
             ctx.shadowColor = this.color;
             ctx.fill();
             ctx.shadowBlur = 0;
@@ -113,7 +130,7 @@ function initDataStreamCanvas() {
     window.addEventListener('mousemove', (e) => {
         mouse.x = e.clientX;
         mouse.y = e.clientY;
-    });
+    }, { passive: true });
     window.addEventListener('mouseout', () => {
         mouse.x = null;
         mouse.y = null;
@@ -121,13 +138,12 @@ function initDataStreamCanvas() {
 
     resize();
 
-    // Spawn packets along connected nodes
     setInterval(() => {
         if (nodes.length < 2) return;
         const from = nodes[Math.floor(Math.random() * nodes.length)];
         let nearest = null;
-        let minDist = 180;
-        for (let other of nodes) {
+        let minDist = 185;
+        for (const other of nodes) {
             if (other === from) continue;
             const dist = Math.hypot(from.x - other.x, from.y - other.y);
             if (dist < minDist) {
@@ -135,20 +151,19 @@ function initDataStreamCanvas() {
                 nearest = other;
             }
         }
-        if (nearest && packets.length < 25) {
+        if (nearest && packets.length < 30) {
             packets.push(new Packet(from, nearest));
         }
-    }, 400);
+    }, 340);
 
     function animate() {
         ctx.clearRect(0, 0, width, height);
 
-        // Draw connections
         for (let i = 0; i < nodes.length; i++) {
             for (let j = i + 1; j < nodes.length; j++) {
                 const dist = Math.hypot(nodes[i].x - nodes[j].x, nodes[i].y - nodes[j].y);
-                if (dist < 140) {
-                    const alpha = (1 - dist / 140) * 0.18;
+                if (dist < 145) {
+                    const alpha = (1 - dist / 145) * 0.2;
                     ctx.beginPath();
                     ctx.moveTo(nodes[i].x, nodes[i].y);
                     ctx.lineTo(nodes[j].x, nodes[j].y);
@@ -159,20 +174,16 @@ function initDataStreamCanvas() {
             }
         }
 
-        // Update and draw nodes
-        nodes.forEach(node => {
+        nodes.forEach((node) => {
             node.update();
             node.draw();
         });
 
-        // Update and draw packets
         for (let i = packets.length - 1; i >= 0; i--) {
             const p = packets[i];
             p.update();
             p.draw();
-            if (p.progress >= 1) {
-                packets.splice(i, 1);
-            }
+            if (p.progress >= 1) packets.splice(i, 1);
         }
 
         requestAnimationFrame(animate);
@@ -182,19 +193,184 @@ function initDataStreamCanvas() {
 }
 
 /* ==========================================================================
-   2. Dynamic Typewriter Effect
+   2. Matrix Scramble Decode Text Effect
+   ========================================================================== */
+function initScrambleText() {
+    const els = document.querySelectorAll('.scramble-text');
+    const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@#$%&*';
+
+    els.forEach((el) => {
+        const finalText = el.getAttribute('data-final') || el.textContent;
+        let iteration = 0;
+        const interval = setInterval(() => {
+            el.textContent = finalText
+                .split('')
+                .map((char, idx) => {
+                    if (char === ' ' || char === '•' || char === '.' || char === '@') return char;
+                    if (idx < iteration) return finalText[idx];
+                    return chars[Math.floor(Math.random() * chars.length)];
+                })
+                .join('');
+
+            iteration += 1.2;
+            if (iteration >= finalText.length) {
+                el.textContent = finalText;
+                clearInterval(interval);
+            }
+        }, 28);
+    });
+}
+
+/* ==========================================================================
+   3. Scroll Progress Telemetry Bar & Ambient Parallax
+   ========================================================================== */
+function initScrollProgressAndParallax() {
+    const progressBar = document.getElementById('scroll-progress-bar');
+    const glow1 = document.getElementById('glow-1');
+    const glow2 = document.getElementById('glow-2');
+
+    window.addEventListener('scroll', () => {
+        const scrollTop = window.scrollY;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docHeight > 0 ? Math.min((scrollTop / docHeight) * 100, 100) : 0;
+        if (progressBar) {
+            progressBar.style.width = `${pct}%`;
+        }
+    }, { passive: true });
+
+    if (window.matchMedia('(pointer: fine)').matches) {
+        window.addEventListener('mousemove', (e) => {
+            const nx = (e.clientX / window.innerWidth - 0.5) * 32;
+            const ny = (e.clientY / window.innerHeight - 0.5) * 32;
+            if (glow1) glow1.style.transform = `translate(${nx}px, ${ny}px)`;
+            if (glow2) glow2.style.transform = `translate(${-nx * 0.8}px, ${-ny * 0.8}px)`;
+        }, { passive: true });
+    }
+}
+
+/* ==========================================================================
+   4. Scroll-Triggered Staggered Reveal & Capability Bars
+   ========================================================================== */
+function initScrollReveal() {
+    const elements = document.querySelectorAll('.reveal-on-scroll');
+    if (!elements.length) return;
+
+    function revealVisible() {
+        const vh = window.innerHeight || document.documentElement.clientHeight;
+        elements.forEach((el) => {
+            if (el.classList.contains('is-visible')) return;
+            const rect = el.getBoundingClientRect();
+            if (rect.top < vh + 40) {
+                el.classList.add('is-visible');
+            }
+        });
+    }
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.04, rootMargin: '0px 0px -10px 0px' });
+
+    elements.forEach((el) => observer.observe(el));
+    window.addEventListener('scroll', revealVisible, { passive: true });
+    revealVisible();
+}
+
+function initCapabilityBars() {
+    const container = document.getElementById('capability-bars');
+    if (!container) return;
+
+    const bars = container.querySelectorAll('.cap-progress');
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+                bars.forEach((bar, i) => {
+                    const targetWidth = bar.getAttribute('data-width') || '85%';
+                    setTimeout(() => {
+                        bar.style.width = targetWidth;
+                    }, i * 110);
+                });
+                observer.unobserve(container);
+            }
+        });
+    }, { threshold: 0.25 });
+
+    observer.observe(container);
+}
+
+/* ==========================================================================
+   5. 3D Perspective Card Tilt + Specular Spotlight + Magnetic Buttons
+   ========================================================================== */
+function init3DTiltAndSpotlight() {
+    const finePointer = window.matchMedia('(pointer: fine)').matches;
+    const tiltCards = document.querySelectorAll('[data-tilt-3d]');
+    const glowCards = document.querySelectorAll('.glass-card, .metric-card');
+
+    glowCards.forEach((card) => {
+        card.addEventListener('mousemove', (e) => {
+            const rect = card.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            card.style.setProperty('--mouse-x', `${x}px`);
+            card.style.setProperty('--mouse-y', `${y}px`);
+        });
+    });
+
+    if (!finePointer) return;
+
+    tiltCards.forEach((card) => {
+        card.addEventListener('mousemove', (e) => {
+            const rect = card.getBoundingClientRect();
+            const px = (e.clientX - rect.left) / rect.width;
+            const py = (e.clientY - rect.top) / rect.height;
+            const maxTilt = card.classList.contains('terminal-card') ? 4.5 : 6;
+            const rotateY = (px - 0.5) * maxTilt * 2;
+            const rotateX = (0.5 - py) * maxTilt * 2;
+            card.style.transform = `perspective(1000px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) translateY(-3px)`;
+        });
+
+        card.addEventListener('mouseleave', () => {
+            card.style.transform = '';
+        });
+    });
+}
+
+function initMagneticButtons() {
+    if (!window.matchMedia('(pointer: fine)').matches) return;
+    const magneticBtns = document.querySelectorAll('.btn-magnetic');
+
+    magneticBtns.forEach((btn) => {
+        btn.addEventListener('mousemove', (e) => {
+            const rect = btn.getBoundingClientRect();
+            const dx = e.clientX - (rect.left + rect.width / 2);
+            const dy = e.clientY - (rect.top + rect.height / 2);
+            btn.style.transform = `translate(${dx * 0.18}px, ${dy * 0.18}px)`;
+        });
+
+        btn.addEventListener('mouseleave', () => {
+            btn.style.transform = '';
+        });
+    });
+}
+
+/* ==========================================================================
+   6. Dynamic Typewriter Effect
    ========================================================================== */
 function initTypewriter() {
     const target = document.getElementById('typewriter-text');
     if (!target) return;
 
     const phrases = [
-        "Building End-to-End ETL Pipelines with Apache Airflow",
-        "Distributed Data Cleansing with PySpark & Spark",
-        "Scaling Production Billing Systems @ Bynry Inc.",
-        "Partitioned Parquet Lakes & PostgreSQL Query Optimization",
-        "Automating Cloud Batch Ingestion on AWS S3 & Lambda",
-        "Solved 250+ Algorithmic Challenges (LeetCode / CodeChef)"
+        "Predicting ETL Failures with GRU + Temporal Attention (450 Runs)",
+        "6 Months Backend Eng Experience @ Bynry Inc. (Django & PostgreSQL)",
+        "Orchestrating Producer–Consumer DAGs in Apache Airflow",
+        "Date-Partitioned AWS S3 Lakes & PySpark Schema Validation",
+        "Built Custom MCP Server for QA Automation & 75–90+ War Room Fixes",
+        "250+ Algorithmic Challenges Solved • HackerRank SQL Advanced"
     ];
 
     let phraseIndex = 0;
@@ -208,30 +384,30 @@ function initTypewriter() {
         if (isDeleting) {
             target.textContent = current.substring(0, charIndex - 1);
             charIndex--;
-            delay = 35;
+            delay = 32;
         } else {
             target.textContent = current.substring(0, charIndex + 1);
             charIndex++;
-            delay = 85;
+            delay = 72;
         }
 
         if (!isDeleting && charIndex === current.length) {
             isDeleting = true;
-            delay = 2000; // Pause at full phrase
+            delay = 2100;
         } else if (isDeleting && charIndex === 0) {
             isDeleting = false;
             phraseIndex = (phraseIndex + 1) % phrases.length;
-            delay = 500;
+            delay = 420;
         }
 
         setTimeout(tick, delay);
     }
 
-    setTimeout(tick, 600);
+    setTimeout(tick, 500);
 }
 
 /* ==========================================================================
-   3. Interactive CLI Control Console
+   7. Interactive CLI Control Console (History + Autocomplete)
    ========================================================================== */
 function initInteractiveTerminal() {
     const input = document.getElementById('term-input');
@@ -239,34 +415,38 @@ function initInteractiveTerminal() {
     const chips = document.querySelectorAll('.term-chip');
     if (!input || !history) return;
 
+    const cmdHistory = [];
+    let historyIndex = -1;
+
     const commands = {
         'help': `Available system commands:
-  • <span class="json-key">whoami</span>       : Profile overview & credentials
-  • <span class="json-key">skills</span>       : Comprehensive technical stack & tools
-  • <span class="json-key">experience</span>   : Work experience at Bynry Inc.
-  • <span class="json-key">projects</span>     : Key production data pipelines
-  • <span class="json-key">airflow</span>      : Show active Airflow DAG telemetry
-  • <span class="json-key">spark</span>        : PySpark distributed engine metrics
-  • <span class="json-key">metrics</span>      : Quantitative production impact stats
-  • <span class="json-key">contact</span>      : Direct reach-out channels
-  • <span class="json-key">resume</span>       : Download / view latest resume PDF
-  • <span class="json-key">clear</span>        : Clear terminal screen`,
+  • <span class="json-key">whoami</span>       : Profile overview &amp; academic credentials
+  • <span class="json-key">experience</span>   : 6-month internship @ Bynry Inc. (May – Nov 2026)
+  • <span class="json-key">projects</span>     : Failure Prediction System &amp; Producer–Consumer ETL
+  • <span class="json-key">predict</span>      : Run GRU + Temporal Attention failure telemetry check
+  • <span class="json-key">airflow</span>      : Show active Airflow DAG orchestration status
+  • <span class="json-key">skills</span>       : Technical stack (PySpark, Airflow, AWS, Docker, ML)
+  • <span class="json-key">metrics</span>      : Quantitative impact summary
+  • <span class="json-key">contact</span>      : Direct email, phone &amp; LinkedIn channels
+  • <span class="json-key">resume</span>       : Open / download latest resume PDF
+  • <span class="json-key">clear</span>        : Clear terminal output`,
 
         'whoami': `<div class="term-json">{
   <span class="json-key">"name"</span>: <span class="json-val">"Ayush Pravin Nagras"</span>,
-  <span class="json-key">"degree"</span>: <span class="json-val">"B.Tech in Electronics & Telecommunication"</span>,
-  <span class="json-key">"institution"</span>: <span class="json-val">"MIT Academy of Engineering, Pune (2023 - 2027)"</span>,
+  <span class="json-key">"degree"</span>: <span class="json-val">"B.Tech in Electronics &amp; Telecommunication (2023 - 2027)"</span>,
+  <span class="json-key">"institution"</span>: <span class="json-val">"MIT Academy of Engineering, Pune"</span>,
   <span class="json-key">"cgpa"</span>: <span class="json-val">"8.55 / 10"</span>,
-  <span class="json-key">"role"</span>: <span class="json-val">"Backend Engineering Intern @ Bynry Inc."</span>,
-  <span class="json-key">"status"</span>: <span class="json-val">"Open for Data Engineering & Distributed Systems roles"</span>
+  <span class="json-key">"internship"</span>: <span class="json-val">"6 Months Backend Engineering Intern @ Bynry Inc."</span>,
+  <span class="json-key">"target_roles"</span>: <span class="json-val">"Data Engineer / Data Platform Engineer"</span>
 }</div>`,
 
         'cat skills': `<div class="term-json">{
-  <span class="json-key">"Data Engineering"</span>: [<span class="json-val">"PySpark"</span>, <span class="json-val">"Apache Spark"</span>, <span class="json-val">"Apache Airflow"</span>, <span class="json-val">"ETL Pipelines"</span>, <span class="json-val">"Data Validation"</span>],
-  <span class="json-key">"Databases"</span>: [<span class="json-val">"PostgreSQL"</span>, <span class="json-val">"MySQL"</span>, <span class="json-val">"MariaDB"</span>, <span class="json-val">"MongoDB"</span>, <span class="json-val">"Parquet"</span>],
-  <span class="json-key">"Cloud & Big Data"</span>: [<span class="json-val">"AWS (S3, EC2, Lambda)"</span>, <span class="json-val">"Distributed Processing"</span>, <span class="json-val">"Data Lakes"</span>, <span class="json-val">"Linux"</span>],
-  <span class="json-key">"Languages"</span>: [<span class="json-val">"Python"</span>, <span class="json-val">"SQL"</span>, <span class="json-val">"JavaScript (Basics)"</span>],
-  <span class="json-key">"Backend Frameworks"</span>: [<span class="json-val">"Django"</span>, <span class="json-val">"Django REST Framework"</span>, <span class="json-val">"Django ORM"</span>]
+  <span class="json-key">"Programming"</span>: [<span class="json-val">"Python"</span>, <span class="json-val">"SQL"</span>, <span class="json-val">"JavaScript (Basics)"</span>],
+  <span class="json-key">"Data Engineering"</span>: [<span class="json-val">"PySpark"</span>, <span class="json-val">"Apache Spark"</span>, <span class="json-val">"Apache Airflow"</span>, <span class="json-val">"ETL Pipelines"</span>, <span class="json-val">"Parquet"</span>],
+  <span class="json-key">"Databases"</span>: [<span class="json-val">"PostgreSQL"</span>, <span class="json-val">"MySQL"</span>, <span class="json-val">"MariaDB"</span>, <span class="json-val">"SQLite"</span>, <span class="json-val">"MongoDB"</span>],
+  <span class="json-key">"Cloud &amp; Tools"</span>: [<span class="json-val">"AWS (S3, EC2, Lambda, RDS)"</span>, <span class="json-val">"Git"</span>, <span class="json-val">"Linux"</span>, <span class="json-val">"Docker (Basics)"</span>],
+  <span class="json-key">"Analytics &amp; ML"</span>: [<span class="json-val">"Pandas"</span>, <span class="json-val">"NumPy"</span>, <span class="json-val">"Scikit-learn"</span>, <span class="json-val">"GRU"</span>, <span class="json-val">"Temporal Attention"</span>],
+  <span class="json-key">"Backend"</span>: [<span class="json-val">"Django"</span>, <span class="json-val">"Django REST Framework"</span>, <span class="json-val">"Django ORM"</span>, <span class="json-val">"Custom MCP Server"</span>]
 }</div>`,
 
         'skills': 'cat skills',
@@ -274,72 +454,72 @@ function initInteractiveTerminal() {
         'cat experience': `<div class="term-json">{
   <span class="json-key">"company"</span>: <span class="json-val">"Bynry Inc. (Pune, India)"</span>,
   <span class="json-key">"role"</span>: <span class="json-val">"Backend Engineering Intern"</span>,
-  <span class="json-key">"tenure"</span>: <span class="json-val">"May 2026 - Present"</span>,
-  <span class="json-key">"impact_metrics"</span>: {
-    <span class="json-key">"utility_accounts_handled"</span>: <span class="json-val">"30,000 - 40,000+ accounts in production"</span>,
-    <span class="json-key">"latency_cut"</span>: <span class="json-val">"-0.5s avg query execution time reduction"</span>,
-    <span class="json-key">"bugs_resolved"</span>: <span class="json-val">"100+ production defects through testing & reviews"</span>
-  },
-  <span class="json-key">"shipped_features"</span>: [<span class="json-val">"Activity Logs"</span>, <span class="json-val">"Billing Templates"</span>, <span class="json-val">"Printing & Distribution Workflows"</span>]
+  <span class="json-key">"tenure"</span>: <span class="json-val">"May 2026 - November 2026 (6 Months Completed)"</span>,
+  <span class="json-key">"highlights"</span>: {
+    <span class="json-key">"war_room_stabilization"</span>: <span class="json-val">"Resolved ~75-90+ QA issues in 2-week War Room"</span>,
+    <span class="json-key">"modules_shipped"</span>: <span class="json-val">"Activity Logs, Billing Flows, Template Rendering &amp; Distribution"</span>,
+    <span class="json-key">"automation_tooling"</span>: <span class="json-val">"Built custom MCP server supporting Automation QA/testing"</span>,
+    <span class="json-key">"stack"</span>: <span class="json-val">"Python, Django, DRF, PostgreSQL, Django ORM"</span>
+  }
 }</div>`,
 
         'experience': 'cat experience',
 
-        'projects': `Active Engineered Pipelines:
-  1. <strong style="color:var(--cyan-primary)">Airflow-Based Producer-Consumer ETL Pipeline</strong>
-     • Automated API -> AWS S3 batch ingestion (150+ recs / batch across 30+ runs)
-     • PySpark & Pandas schema validation and cleaning
-     • Full DAG idempotency & automated retry recovery
-  2. <strong style="color:var(--emerald-primary)">Social Media Analytics Data Pipeline</strong>
-     • 150k+ records ingested & transformed
-     • 30-35% duplicate reduction via PySpark deduplication
-     • Partitioned Parquet & PostgreSQL storage (-2 to -5s query time)
-  3. <strong style="color:var(--amber-spark)">Neuro-Responsive AI System</strong>
-     • Multi-sensor biosignal acquisition on ESP32 (EEG, EMG, ECG, EOG)
-     • Real-time distributed stream processing in PySpark`,
+        'projects': `Engineered Data Systems:
+  1. <strong style="color:#d8b4fe">Data Pipeline Failure Prediction System</strong>
+     • 4-Stage ETL: REST API -&gt; Date-partitioned AWS S3 -&gt; PySpark Validation -&gt; PostgreSQL
+     • 450 pipeline executions processed with sliding-window &amp; leakage-aware scaling
+     • GRU + Temporal Attention failure probability &amp; Streamlit diagnostics dashboard
+  2. <strong style="color:var(--cyan-primary)">Airflow-Based Producer–Consumer ETL Pipeline</strong>
+     • Automated API -&gt; AWS S3 ingestion (150+ records/batch across 30+ scheduled runs)
+     • PySpark &amp; Pandas validation, DAG retries &amp; idempotent PostgreSQL loading`,
 
         'pipelines': 'projects',
 
+        'predict risk': `<div style="color:#d8b4fe; margin:6px 0;">
+  [MODEL: GRU + Temporal Attention | Dataset: 450 Runs]
+  • Sliding Window       : 10 sequential pipeline runs
+  • Leakage Check        : Chronological split verified (PASS)
+  • Predicted Fail Risk  : <span style="color:var(--emerald-primary); font-weight:700;">4.8% (LOW RISK)</span>
+  • Top Subsystem Watch  : Spark Shuffle Memory (Nominal)
+  • Remediation Status   : No action required — SLA healthy.
+</div>`,
+
+        'predict': 'predict risk',
+
         'airflow status': `<div style="color:var(--emerald-primary); margin:6px 0;">
-  [DAG: batch_producer_consumer_v2]  STATUS: SUCCESS (Schedule: @hourly)
-  [DAG: social_media_lake_ingest]   STATUS: RUNNING (150,000 records processed)
-  [DAG: utility_activity_logging]    STATUS: HEALTHY (Latency: 0.12s)
-  All 12 Airflow workers operating normally.
+  [DAG: failure_prediction_4stage_etl]  STATUS: SUCCESS (450 runs indexed)
+  [DAG: producer_consumer_batch_etl]   STATUS: SUCCESS (30+ scheduled runs)
+  [DAG: s3_partitioned_validation]     STATUS: HEALTHY (Idempotent Upsert OK)
+  All Airflow scheduler workers online.
 </div>`,
 
         'airflow': 'airflow status',
 
-        'spark': `<div style="color:var(--cyan-primary); margin:6px 0;">
-  PySpark Cluster Context:
-  • Master: spark://cluster-master:7077
-  • Active Workers: 4 Nodes (16 Cores, 64 GB Memory)
-  • Deduplication Algorithm: Window Partition Key Hash
-  • Average Shuffle Read: 142 MB/batch
-</div>`,
+        'metrics': `Key Engineering Metrics:
+  • <span class="json-key">Internship</span>     : 6 Months Backend Engineering @ Bynry Inc.
+  • <span class="json-key">War Room QA</span>    : 75–90+ Production Issues Resolved
+  • <span class="json-key">ML Telemetry</span>   : 450 Pipeline Executions Analyzed
+  • <span class="json-key">Batch ETL</span>      : 150+ Recs/Batch across 30+ Scheduled Runs
+  • <span class="json-key">DSA &amp; SQL</span>      : 250+ Problems Solved &amp; HackerRank SQL Advanced
+  • <span class="json-key">Academics</span>      : 8.55 CGPA @ MITAOE Pune`,
 
-        'pyspark': 'spark',
-
-        'metrics': `Production Quantitative Highlights:
-  • <span class="json-key">Accounts</span>: 30,000-40,000+ Production Utility Accounts
-  • <span class="json-key">Throughput</span>: 150,000+ Records Ingested & Transformed
-  • <span class="json-key">Latency</span>: -0.5s Latency Cut in Core Billing APIs
-  • <span class="json-key">Deduplication</span>: 30-35% Dirty / Duplicate Records Cut
-  • <span class="json-key">Problem Solving</span>: 250+ LeetCode / CodeChef Problems Solved
-  • <span class="json-key">Academics</span>: 8.55 CGPA @ MITAOE Pune`,
-
-        'contact': `Direct Communication Lines:
-  • Email   : <a href="mailto:ayushnagrascr@gmail.com" style="color:var(--cyan-primary)">ayushnagrascr@gmail.com</a>
+        'contact': `Direct Communication Channels:
+  • Email   : <a href="mailto:ayushnagras7@gmail.com" style="color:var(--cyan-primary)">ayushnagras7@gmail.com</a>
   • Phone   : <a href="tel:+918668402958" style="color:var(--cyan-primary)">+91 8668402958</a>
   • LinkedIn: <a href="https://www.linkedin.com/in/ayush-nagras-b726822a3" target="_blank" style="color:var(--cyan-primary)">linkedin.com/in/ayush-nagras-b726822a3</a>
   • GitHub  : <a href="https://github.com/AyushNagras-07" target="_blank" style="color:var(--cyan-primary)">github.com/AyushNagras-07</a>
   • LeetCode: <a href="https://leetcode.com/wsBKTxARVI" target="_blank" style="color:var(--cyan-primary)">leetcode.com/wsBKTxARVI</a>`,
 
-        'resume': `Opening resume PDF... <a href="Ayush_Nagras_Resume.pdf" target="_blank" style="color:var(--emerald-primary); text-decoration:underline;">Click here to download Ayush_Nagras_Resume.pdf</a>`
+        'resume': `Opening resume PDF... <a href="Ayush_Nagras_Resume.pdf" target="_blank" style="color:var(--emerald-primary); text-decoration:underline;">Download Ayush_Nagras_Resume.pdf</a>`
     };
 
     function executeCommand(rawCmd) {
         const cmd = rawCmd.trim().toLowerCase();
         if (!cmd) return;
+
+        cmdHistory.unshift(rawCmd.trim());
+        historyIndex = -1;
 
         if (cmd === 'clear') {
             history.innerHTML = '';
@@ -376,10 +556,31 @@ function initInteractiveTerminal() {
     input.addEventListener('keydown', (e) => {
         if (e.key === 'Enter') {
             executeCommand(input.value);
+        } else if (e.key === 'ArrowUp') {
+            e.preventDefault();
+            if (cmdHistory.length > 0 && historyIndex < cmdHistory.length - 1) {
+                historyIndex++;
+                input.value = cmdHistory[historyIndex];
+            }
+        } else if (e.key === 'ArrowDown') {
+            e.preventDefault();
+            if (historyIndex > 0) {
+                historyIndex--;
+                input.value = cmdHistory[historyIndex];
+            } else {
+                historyIndex = -1;
+                input.value = '';
+            }
+        } else if (e.key === 'Tab') {
+            e.preventDefault();
+            const val = input.value.trim().toLowerCase();
+            if (!val) return;
+            const match = Object.keys(commands).find((k) => k.startsWith(val));
+            if (match) input.value = match;
         }
     });
 
-    chips.forEach(chip => {
+    chips.forEach((chip) => {
         chip.addEventListener('click', () => {
             const cmd = chip.getAttribute('data-cmd');
             input.value = cmd;
@@ -393,14 +594,14 @@ function initInteractiveTerminal() {
 }
 
 /* ==========================================================================
-   4. Live Telemetry / Metrics Counter
+   8. Live Telemetry / Metrics Counter
    ========================================================================== */
 function initMetricsCounter() {
     const cards = document.querySelectorAll('.metric-card');
     let hasAnimated = false;
 
     const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
+        entries.forEach((entry) => {
             if (entry.isIntersecting && !hasAnimated) {
                 hasAnimated = true;
                 animateMetrics();
@@ -408,32 +609,27 @@ function initMetricsCounter() {
         });
     }, { threshold: 0.3 });
 
-    cards.forEach(card => observer.observe(card));
+    cards.forEach((card) => observer.observe(card));
 
     function animateMetrics() {
         const numbers = document.querySelectorAll('.metric-number');
-        numbers.forEach(el => {
+        numbers.forEach((el) => {
             const target = parseFloat(el.getAttribute('data-target'));
             const suffix = el.getAttribute('data-suffix') || '';
             const prefix = el.getAttribute('data-prefix') || '';
             const decimal = parseInt(el.getAttribute('data-decimal') || '0', 10);
-            const duration = 1800;
+            const rangeText = el.getAttribute('data-range');
+            const duration = 1650;
             const startTime = performance.now();
 
             function updateCounter(currentTime) {
                 const elapsed = currentTime - startTime;
                 const progress = Math.min(elapsed / duration, 1);
-                // Ease out cubic
                 const easeOut = 1 - Math.pow(1 - progress, 3);
                 const currentVal = target * easeOut;
 
-                if (target >= 10000) {
-                    if (target === 40000) {
-                        el.textContent = `30k-40k${suffix}`;
-                    } else if (target === 150000) {
-                        const val = Math.floor(currentVal / 1000);
-                        el.textContent = `${val}k${suffix}`;
-                    }
+                if (rangeText) {
+                    el.textContent = progress < 1 ? `${Math.floor(currentVal)}+` : rangeText;
                 } else if (decimal > 0) {
                     el.textContent = `${prefix}${currentVal.toFixed(decimal)}${suffix}`;
                 } else {
@@ -443,8 +639,7 @@ function initMetricsCounter() {
                 if (progress < 1) {
                     requestAnimationFrame(updateCounter);
                 } else {
-                    if (target === 40000) el.textContent = `30k-40k+`;
-                    else if (target === 150000) el.textContent = `150k+`;
+                    if (rangeText) el.textContent = rangeText;
                     else if (decimal > 0) el.textContent = `${prefix}${target.toFixed(decimal)}${suffix}`;
                     else el.textContent = `${prefix}${target}${suffix}`;
                 }
@@ -456,7 +651,7 @@ function initMetricsCounter() {
 }
 
 /* ==========================================================================
-   5. Interactive Data Pipeline Architecture Simulator
+   9. Dual-Mode Pipeline Architecture Simulator + SVG Failure Risk Gauge
    ========================================================================== */
 function initPipelineSimulator() {
     const triggerBtn = document.getElementById('trigger-pipeline-btn');
@@ -464,37 +659,95 @@ function initPipelineSimulator() {
     const clearLogsBtn = document.getElementById('clear-sim-logs');
     const statusText = document.getElementById('pipeline-status-text');
     const logStream = document.getElementById('sim-log-stream');
+    const modeBtns = document.querySelectorAll('.mode-btn');
 
-    const nodes = {
-        sources: document.getElementById('node-sources'),
-        airflow: document.getElementById('node-airflow'),
-        pyspark: document.getElementById('node-pyspark'),
-        warehouse: document.getElementById('node-warehouse'),
-        analytics: document.getElementById('node-analytics')
+    const gaugeArc = document.getElementById('gauge-arc');
+    const gaugeValue = document.getElementById('gauge-value');
+    const gaugeSub = document.getElementById('gauge-sub');
+    const gaugeSubsystem = document.getElementById('gauge-subsystem');
+    const gaugeTitle = document.getElementById('gauge-title');
+    const gaugeTag = document.getElementById('gauge-model-tag');
+
+    const nodeEls = [1, 2, 3, 4, 5].map((i) => document.getElementById(`node-${i}`));
+    const badgeEls = [1, 2, 3, 4, 5].map((i) => document.getElementById(`badge-${i}`));
+    const labelEls = [1, 2, 3, 4, 5].map((i) => document.getElementById(`label-${i}`));
+    const techEls = [1, 2, 3, 4, 5].map((i) => document.getElementById(`tech-${i}`));
+    const iconEls = [1, 2, 3, 4, 5].map((i) => document.getElementById(`icon-${i}`));
+    const connEls = [1, 2, 3, 4].map((i) => document.getElementById(`conn-${i}`));
+    const lineEls = [1, 2, 3, 4].map((i) => document.getElementById(`line-${i}`));
+
+    const modes = {
+        prediction: {
+            labels: ['1. REST Telemetry', '2. Partitioned S3', '3. PySpark Engine', '4. PostgreSQL', '5. Risk Monitor'],
+            techs: ['API Ingestion • Logs', 'Date-Partitioned Lake', 'Windowing • Validation', 'Idempotent Warehouse', 'GRU + Attention • UI'],
+            icons: ['fa-cloud-arrow-down', 'fa-brands fa-aws', 'fa-fire-flame-curved', 'fa-database', 'fa-shield-halved'],
+            conns: ['Raw Stream', 'Schema Check', 'Warehouse Load', 'GRU Inference'],
+            initBadges: ['Ready', 'Standby', 'Idle', 'Connected', 'Watching'],
+            gaugeTitle: 'FAILURE PROBABILITY',
+            gaugeTag: 'GRU + Attention',
+            idleLog: 'Airflow Scheduler active. 450 historical execution telemetry records indexed. Click "Trigger Run" to simulate.'
+        },
+        etl: {
+            labels: ['1. External APIs', '2. Airflow DAG', '3. AWS S3 Lake', '4. PySpark + Pandas', '5. PostgreSQL'],
+            techs: ['150+ Recs / Batch', 'Sensors • Retries', 'Raw Zone Bucket', 'Cleansing • Validation', 'Idempotent Upsert'],
+            icons: ['fa-cloud-arrow-down', 'fa-wind', 'fa-brands fa-aws', 'fa-fire-flame-curved', 'fa-database'],
+            conns: ['Trigger DAG', 'S3 Staging', 'Spark Transform', 'Upsert Load'],
+            initBadges: ['Ready', 'Scheduled', 'Standby', 'Idle', 'Connected'],
+            gaugeTitle: 'PIPELINE HEALTH SCORE',
+            gaugeTag: '30+ Runs Verified',
+            idleLog: 'Producer–Consumer Airflow DAG standing by (Schedule: @daily, Retries: 3). Click "Trigger Run" to execute batch.'
+        }
     };
 
-    const badges = {
-        sources: document.getElementById('badge-sources'),
-        airflow: document.getElementById('badge-airflow'),
-        pyspark: document.getElementById('badge-pyspark'),
-        warehouse: document.getElementById('badge-warehouse'),
-        analytics: document.getElementById('badge-analytics')
-    };
-
-    const lines = [
-        document.getElementById('line-1'),
-        document.getElementById('line-2'),
-        document.getElementById('line-3'),
-        document.getElementById('line-4')
-    ];
-
+    let currentMode = 'prediction';
     let isRunning = false;
     let timeouts = [];
+
+    function updateGauge(pct, subText, subColor, subsystemText) {
+        if (!gaugeArc || !gaugeValue || !gaugeSub || !gaugeSubsystem) return;
+        const arcLength = 173;
+        const clamped = Math.max(0, Math.min(100, pct));
+        const offset = arcLength - (arcLength * clamped) / 100;
+        gaugeArc.style.strokeDashoffset = offset;
+        gaugeArc.style.stroke = subColor;
+        gaugeArc.style.filter = `drop-shadow(0 0 8px ${subColor})`;
+        gaugeValue.textContent = `${pct.toFixed(1)}%`;
+        gaugeSub.textContent = subText;
+        gaugeSub.style.color = subColor;
+        gaugeSubsystem.textContent = subsystemText;
+    }
+
+    function resetGauge() {
+        if (!gaugeArc || !gaugeValue || !gaugeSub || !gaugeSubsystem) return;
+        gaugeArc.style.strokeDashoffset = 173;
+        gaugeArc.style.stroke = 'var(--emerald-primary)';
+        gaugeValue.textContent = '--%';
+        gaugeSub.textContent = 'Awaiting Run';
+        gaugeSub.style.color = 'var(--emerald-primary)';
+        gaugeSubsystem.textContent = 'Standby';
+    }
+
+    function applyModeUI(modeKey) {
+        const cfg = modes[modeKey];
+        cfg.labels.forEach((lbl, i) => { if (labelEls[i]) labelEls[i].textContent = lbl; });
+        cfg.techs.forEach((t, i) => { if (techEls[i]) techEls[i].textContent = t; });
+        cfg.icons.forEach((ic, i) => {
+            if (iconEls[i]) {
+                iconEls[i].innerHTML = ic.startsWith('fa-brands')
+                    ? `<i class="${ic}"></i>`
+                    : `<i class="fa-solid ${ic}"></i>`;
+            }
+        });
+        cfg.conns.forEach((c, i) => { if (connEls[i]) connEls[i].textContent = c; });
+        cfg.initBadges.forEach((b, i) => { if (badgeEls[i]) badgeEls[i].textContent = b; });
+        if (gaugeTitle) gaugeTitle.textContent = cfg.gaugeTitle;
+        if (gaugeTag) gaugeTag.textContent = cfg.gaugeTag;
+    }
 
     function addLog(type, text) {
         if (!logStream) return;
         const now = new Date();
-        const timeStr = now.toTimeString().split(' ')[0] + '.' + String(now.getMilliseconds()).padStart(3, '0');
+        const timeStr = `${now.toTimeString().split(' ')[0]}.${String(now.getMilliseconds()).padStart(3, '0')}`;
         const row = document.createElement('div');
         row.className = 'sim-log-row';
 
@@ -508,143 +761,217 @@ function initPipelineSimulator() {
     }
 
     function resetPipeline() {
-        timeouts.forEach(t => clearTimeout(t));
+        timeouts.forEach((t) => clearTimeout(t));
         timeouts = [];
         isRunning = false;
 
-        Object.values(nodes).forEach(n => {
-            if (n) {
-                n.classList.remove('active-node', 'processing-node');
-            }
+        nodeEls.forEach((n) => {
+            if (n) n.classList.remove('active-node', 'processing-node');
         });
-
-        lines.forEach(l => {
+        lineEls.forEach((l) => {
             if (l) l.classList.remove('transmitting');
         });
 
-        if (badges.sources) badges.sources.textContent = 'Ready';
-        if (badges.airflow) badges.airflow.textContent = 'Scheduled';
-        if (badges.pyspark) badges.pyspark.textContent = 'Idle';
-        if (badges.warehouse) badges.warehouse.textContent = 'Standing By';
-        if (badges.analytics) badges.analytics.textContent = 'Connected';
-
-        if (statusText) statusText.textContent = 'PIPELINE IDLE: READY FOR EXECUTION';
+        applyModeUI(currentMode);
+        resetGauge();
+        if (statusText) statusText.textContent = 'PIPELINE STANDBY: READY FOR EXECUTION';
         if (triggerBtn) triggerBtn.disabled = false;
     }
 
     function runPipeline() {
         if (isRunning) return;
+        resetPipeline();
         isRunning = true;
         if (triggerBtn) triggerBtn.disabled = true;
 
-        if (statusText) statusText.textContent = 'PIPELINE ACTIVE: BATCH RUN IN PROGRESS';
-        addLog('INFO', 'Triggering DAG run: `dag_batch_producer_consumer_v2` with run_id: `manual__' + Date.now() + '`');
+        if (currentMode === 'prediction') {
+            runPredictionSimulation();
+        } else {
+            runEtlSimulation();
+        }
+    }
 
-        // Step 1: Ingestion Sources
-        nodes.sources.classList.add('processing-node');
-        badges.sources.textContent = 'Extracting';
-        addLog('INFO', 'Stage 1: Extracting batch records from REST API endpoints & AWS S3 bucket...');
+    function runPredictionSimulation() {
+        if (statusText) statusText.textContent = 'RUNNING: 4-STAGE FAILURE PREDICTION ETL + GRU INFERENCE';
+        addLog('INFO', 'Initiating DAG `failure_prediction_4stage_etl` (Run #451)...');
+        updateGauge(18.5, 'Scanning Telemetry', '#38bdf8', 'REST Ingestion');
+
+        nodeEls[0].classList.add('processing-node');
+        badgeEls[0].textContent = 'Ingesting';
+        addLog('INFO', 'Stage 1: Fetching execution telemetry logs from Airflow REST API...');
 
         timeouts.push(setTimeout(() => {
-            nodes.sources.classList.remove('processing-node');
-            nodes.sources.classList.add('active-node');
-            badges.sources.textContent = '150+ Recs OK';
-            lines[0].classList.add('transmitting');
-            addLog('SUCCESS', 'Stage 1 Complete: 150+ raw records ingested without transport errors.');
+            nodeEls[0].classList.remove('processing-node');
+            nodeEls[0].classList.add('active-node');
+            badgeEls[0].textContent = '450 Runs Synced';
+            lineEls[0].classList.add('transmitting');
+            addLog('SUCCESS', 'Stage 1 OK: Chronological telemetry payload staged.');
 
-            // Step 2: Airflow Orchestration
-            nodes.airflow.classList.add('processing-node');
-            badges.airflow.textContent = 'Validating DAG';
-            addLog('INFO', 'Stage 2: Airflow FileSensor detected new batch. Triggering downstream consumer task.');
-        }, 1100));
+            nodeEls[1].classList.add('processing-node');
+            badgeEls[1].textContent = 'Partitioning';
+            updateGauge(14.0, 'S3 Partitioning', '#38bdf8', 'AWS S3 Lake');
+            addLog('INFO', 'Stage 2: Writing date-partitioned raw batches to AWS S3...');
+        }, 1050));
 
-        // Step 3: PySpark Distributed Processing
         timeouts.push(setTimeout(() => {
-            lines[0].classList.remove('transmitting');
-            nodes.airflow.classList.remove('processing-node');
-            nodes.airflow.classList.add('active-node');
-            badges.airflow.textContent = 'DAG Passed';
+            lineEls[0].classList.remove('transmitting');
+            nodeEls[1].classList.remove('processing-node');
+            nodeEls[1].classList.add('active-node');
+            badgeEls[1].textContent = 'S3 Partitioned';
 
-            lines[1].classList.add('transmitting');
-            nodes.pyspark.classList.add('processing-node');
-            badges.pyspark.textContent = 'Cleansing';
-            addLog('INFO', 'Stage 3: Initializing PySpark distributed workers. Running schema assertion & null checks...');
+            lineEls[1].classList.add('transmitting');
+            nodeEls[2].classList.add('processing-node');
+            badgeEls[2].textContent = 'Windowing';
+            updateGauge(27.4, 'Evaluating Drift', '#f59e0b', 'PySpark Validation');
+            addLog('WARN', 'Stage 3: PySpark detected elevated latency variance in historical window; applying leakage-aware scaling...');
         }, 2200));
 
-        // Step 4: Spark Deduplication & Parquet Write
         timeouts.push(setTimeout(() => {
-            addLog('SUCCESS', 'Stage 3 Processing: PySpark deduplication filter removed 34.2% duplicate records.');
-            lines[1].classList.remove('transmitting');
-            nodes.pyspark.classList.remove('processing-node');
-            nodes.pyspark.classList.add('active-node');
-            badges.pyspark.textContent = '-34% Cleaned';
+            addLog('SUCCESS', 'Stage 3 OK: PySpark schema validation & sliding-window sequences built (0 nulls leaked).');
+            lineEls[1].classList.remove('transmitting');
+            nodeEls[2].classList.remove('processing-node');
+            nodeEls[2].classList.add('active-node');
+            badgeEls[2].textContent = 'Features Ready';
 
-            lines[2].classList.add('transmitting');
-            nodes.warehouse.classList.add('processing-node');
-            badges.warehouse.textContent = 'Upserting';
-            addLog('INFO', 'Stage 4: Writing partitioned Parquet files to S3 Lake and idempotent upsert into PostgreSQL...');
-        }, 3600));
+            lineEls[2].classList.add('transmitting');
+            nodeEls[3].classList.add('processing-node');
+            badgeEls[3].textContent = 'Loading DB';
+            updateGauge(9.6, 'Warehouse Sync', '#38bdf8', 'PostgreSQL');
+            addLog('INFO', 'Stage 4: Committing validated feature vectors & telemetry to PostgreSQL warehouse...');
+        }, 3550));
 
-        // Step 5: Downstream Consumer / Analytics Query
         timeouts.push(setTimeout(() => {
-            lines[2].classList.remove('transmitting');
-            nodes.warehouse.classList.remove('processing-node');
-            nodes.warehouse.classList.add('active-node');
-            badges.warehouse.textContent = 'Written (0.42s)';
-            addLog('SUCCESS', 'Stage 4 Complete: PostgreSQL tables updated with indexed partitioning. Query speedup: 3.4x.');
+            lineEls[2].classList.remove('transmitting');
+            nodeEls[3].classList.remove('processing-node');
+            nodeEls[3].classList.add('active-node');
+            badgeEls[3].textContent = 'Loaded OK';
 
-            lines[3].classList.add('transmitting');
-            nodes.analytics.classList.add('processing-node');
-            badges.analytics.textContent = 'Serving APIs';
-            addLog('INFO', 'Stage 5: High-traffic billing endpoints refreshed. 30k+ active utility accounts synced.');
-        }, 4900));
+            lineEls[3].classList.add('transmitting');
+            nodeEls[4].classList.add('processing-node');
+            badgeEls[4].textContent = 'Scoring Risk';
+            addLog('INFO', 'Stage 5: Running GRU + Temporal Attention inference & updating Streamlit dashboard...');
+        }, 4800));
 
-        // Complete!
         timeouts.push(setTimeout(() => {
-            lines[3].classList.remove('transmitting');
-            nodes.analytics.classList.remove('processing-node');
-            nodes.analytics.classList.add('active-node');
-            badges.analytics.textContent = 'Live Synced';
+            lineEls[3].classList.remove('transmitting');
+            nodeEls[4].classList.remove('processing-node');
+            nodeEls[4].classList.add('active-node');
+            badgeEls[4].textContent = '4.8% (LOW)';
 
-            if (statusText) statusText.textContent = 'PIPELINE COMPLETED: ALL DAG NODES GREEN (100% SUCCESS)';
-            addLog('SUCCESS', '=== DAG RUN COMPLETED SUCCESSFULLY in 5.82s. 0 Transient Failures. ===');
+            updateGauge(4.8, 'LOW FAILURE RISK', '#10b981', 'All Subsystems Healthy');
+            if (statusText) statusText.textContent = 'COMPLETED: FAILURE RISK 4.8% (LOW) — STREAMLIT UPDATED';
+            addLog('SUCCESS', '=== PREDICTION COMPLETE: Failure Probability 4.8% (LOW). Remediation: None required. ===');
             if (triggerBtn) triggerBtn.disabled = false;
             isRunning = false;
-        }, 6200));
+        }, 6050));
     }
+
+    function runEtlSimulation() {
+        if (statusText) statusText.textContent = 'RUNNING: PRODUCER–CONSUMER AIRFLOW BATCH ETL';
+        addLog('INFO', 'Triggering Producer–Consumer DAG `etl_producer_consumer_v2` (Batch #31)...');
+        updateGauge(25.0, 'Extracting Batch', '#38bdf8', 'API Producer');
+
+        nodeEls[0].classList.add('processing-node');
+        badgeEls[0].textContent = 'Polling API';
+        addLog('INFO', 'Producer Task: Pulling 150+ records from external REST API...');
+
+        timeouts.push(setTimeout(() => {
+            nodeEls[0].classList.remove('processing-node');
+            nodeEls[0].classList.add('active-node');
+            badgeEls[0].textContent = '150+ Recs OK';
+            lineEls[0].classList.add('transmitting');
+            addLog('SUCCESS', 'Producer Task Complete: Payload emitted to Airflow sensor.');
+
+            nodeEls[1].classList.add('processing-node');
+            badgeEls[1].textContent = 'DAG Triggered';
+            updateGauge(50.0, 'DAG Orchestrating', '#38bdf8', 'Airflow Scheduler');
+            addLog('INFO', 'Airflow DAG: ExternalTaskSensor & dependency checks passed (Retries: 0).');
+        }, 1050));
+
+        timeouts.push(setTimeout(() => {
+            lineEls[0].classList.remove('transmitting');
+            nodeEls[1].classList.remove('processing-node');
+            nodeEls[1].classList.add('active-node');
+            badgeEls[1].textContent = 'Deps Verified';
+
+            lineEls[1].classList.add('transmitting');
+            nodeEls[2].classList.add('processing-node');
+            badgeEls[2].textContent = 'Staging S3';
+            updateGauge(70.0, 'S3 Bucket Ready', '#38bdf8', 'AWS S3 Lake');
+            addLog('INFO', 'AWS S3: Batch landed cleanly in S3 raw zone.');
+        }, 2200));
+
+        timeouts.push(setTimeout(() => {
+            lineEls[1].classList.remove('transmitting');
+            nodeEls[2].classList.remove('processing-node');
+            nodeEls[2].classList.add('active-node');
+            badgeEls[2].textContent = 'S3 Staged';
+
+            lineEls[2].classList.add('transmitting');
+            nodeEls[3].classList.add('processing-node');
+            badgeEls[3].textContent = 'Transforming';
+            updateGauge(88.0, 'PySpark Cleaning', '#38bdf8', 'PySpark + Pandas');
+            addLog('INFO', 'Consumer Task: PySpark & Pandas running schema validation, type casting & deduplication...');
+        }, 3450));
+
+        timeouts.push(setTimeout(() => {
+            lineEls[2].classList.remove('transmitting');
+            nodeEls[3].classList.remove('processing-node');
+            nodeEls[3].classList.add('active-node');
+            badgeEls[3].textContent = 'Validated';
+
+            lineEls[3].classList.add('transmitting');
+            nodeEls[4].classList.add('processing-node');
+            badgeEls[4].textContent = 'Upserting';
+            addLog('INFO', 'Consumer Load: Executing idempotent PostgreSQL upsert...');
+        }, 4700));
+
+        timeouts.push(setTimeout(() => {
+            lineEls[3].classList.remove('transmitting');
+            nodeEls[4].classList.remove('processing-node');
+            nodeEls[4].classList.add('active-node');
+            badgeEls[4].textContent = 'Committed';
+
+            updateGauge(100.0, '100% HEALTHY', '#10b981', 'Idempotent Load OK');
+            if (statusText) statusText.textContent = 'COMPLETED: PRODUCER–CONSUMER DAG GREEN (100% IDEMPOTENT)';
+            addLog('SUCCESS', '=== BATCH #31 COMPLETED: 150+ records committed idempotently to PostgreSQL. ===');
+            if (triggerBtn) triggerBtn.disabled = false;
+            isRunning = false;
+        }, 5900));
+    }
+
+    modeBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+            const newMode = btn.getAttribute('data-mode');
+            if (!newMode || newMode === currentMode) return;
+            modeBtns.forEach((b) => b.classList.remove('active'));
+            btn.classList.add('active');
+            currentMode = newMode;
+            resetPipeline();
+            if (logStream) {
+                logStream.innerHTML = `<div class="sim-log-row"><span class="log-time">[SYSTEM]</span> ${modes[currentMode].idleLog}</div>`;
+            }
+        });
+    });
 
     if (triggerBtn) triggerBtn.addEventListener('click', runPipeline);
     if (resetBtn) resetBtn.addEventListener('click', resetPipeline);
     if (clearLogsBtn) {
         clearLogsBtn.addEventListener('click', () => {
             if (logStream) {
-                logStream.innerHTML = '<div class="sim-log-row"><span class="log-time">[SYSTEM]</span> Telemetry logs cleared. Pipeline standby.</div>';
+                logStream.innerHTML = `<div class="sim-log-row"><span class="log-time">[SYSTEM]</span> Logs cleared. ${modes[currentMode].idleLog}</div>`;
             }
         });
     }
+
+    applyModeUI(currentMode);
 }
 
 /* ==========================================================================
-   6. Card Spotlight / Specular Glow Effect
-   ========================================================================== */
-function initCardSpotlight() {
-    const cards = document.querySelectorAll('.glass-card');
-    cards.forEach(card => {
-        card.addEventListener('mousemove', (e) => {
-            const rect = card.getBoundingClientRect();
-            const x = e.clientX - rect.left;
-            const y = e.clientY - rect.top;
-            card.style.setProperty('--mouse-x', `${x}px`);
-            card.style.setProperty('--mouse-y', `${y}px`);
-        });
-    });
-}
-
-/* ==========================================================================
-   7. Copy to Clipboard with Toast Notification
+   10. Copy to Clipboard with Toast Notification
    ========================================================================== */
 function initCopyActions() {
-    const copyBtns = document.querySelectorAll('.copy-btn');
+    const copyBtns = document.querySelectorAll('.copy-btn[data-copy]');
     const toast = document.getElementById('toast');
     const toastText = document.getElementById('toast-text');
     let toastTimeout;
@@ -659,7 +986,7 @@ function initCopyActions() {
         }, 2800);
     }
 
-    copyBtns.forEach(btn => {
+    copyBtns.forEach((btn) => {
         btn.addEventListener('click', (e) => {
             e.stopPropagation();
             const textToCopy = btn.getAttribute('data-copy');
@@ -675,14 +1002,14 @@ function initCopyActions() {
                     }, 1800);
                 }
             }).catch(() => {
-                showToast(`Failed to copy to clipboard`);
+                showToast('Unable to copy to clipboard');
             });
         });
     });
 }
 
 /* ==========================================================================
-   8. Contact Transmission Form
+   11. Contact Transmission Form (Direct Mailto Relay)
    ========================================================================== */
 function initContactForm() {
     const form = document.getElementById('contact-form');
@@ -706,13 +1033,17 @@ function initContactForm() {
         submitBtn.classList.add('is-transmitting');
         submitBtn.disabled = true;
 
-        // Simulate network payload transmission
+        const mailSubject = encodeURIComponent(`[Portfolio] ${subject || 'Inquiry'} — from ${name}`);
+        const mailBody = encodeURIComponent(`From: ${name} (${email})\n\n${message}`);
+        const mailtoUri = `mailto:ayushnagras7@gmail.com?subject=${mailSubject}&body=${mailBody}`;
+
         setTimeout(() => {
             submitBtn.classList.remove('is-transmitting');
             submitBtn.disabled = false;
-            showFeedback('success', `Transmission delivered! Thank you ${name}, I will respond to ${email} promptly.`);
+            window.location.href = mailtoUri;
+            showFeedback('success', `Email draft prepared for ${name}! Your mail client is opening to send directly to ayushnagras7@gmail.com.`);
             form.reset();
-        }, 1200);
+        }, 700);
     });
 
     function showFeedback(type, text) {
@@ -722,12 +1053,12 @@ function initContactForm() {
         setTimeout(() => {
             feedback.style.display = 'none';
             feedback.className = 'form-feedback';
-        }, 6000);
+        }, 6500);
     }
 }
 
 /* ==========================================================================
-   9. Navigation & Active Section Spy
+   12. Navigation & Active Section Spy
    ========================================================================== */
 function initNavigation() {
     const mobileToggle = document.getElementById('mobile-toggle');
@@ -743,7 +1074,7 @@ function initNavigation() {
         });
     }
 
-    navLinks.forEach(link => {
+    navLinks.forEach((link) => {
         link.addEventListener('click', () => {
             if (navMenu && navMenu.classList.contains('open')) {
                 navMenu.classList.remove('open');
@@ -753,20 +1084,19 @@ function initNavigation() {
         });
     });
 
-    // ScrollSpy
     window.addEventListener('scroll', () => {
         let current = '';
         const scrollY = window.pageYOffset;
 
-        sections.forEach(section => {
-            const sectionTop = section.offsetTop - 120;
+        sections.forEach((section) => {
+            const sectionTop = section.offsetTop - 130;
             const sectionHeight = section.offsetHeight;
             if (scrollY >= sectionTop && scrollY < sectionTop + sectionHeight) {
                 current = section.getAttribute('id');
             }
         });
 
-        navLinks.forEach(link => {
+        navLinks.forEach((link) => {
             link.classList.remove('active');
             if (link.getAttribute('href') === `#${current}`) {
                 link.classList.add('active');
@@ -776,7 +1106,7 @@ function initNavigation() {
 }
 
 /* ==========================================================================
-   10. Scroll to Top Floating Button
+   13. Scroll to Top Floating Button
    ========================================================================== */
 function initScrollTop() {
     const btn = document.getElementById('scroll-top-btn');
@@ -791,9 +1121,6 @@ function initScrollTop() {
     }, { passive: true });
 
     btn.addEventListener('click', () => {
-        window.scrollTo({
-            top: 0,
-            behavior: 'smooth'
-        });
+        window.scrollTo({ top: 0, behavior: 'smooth' });
     });
 }

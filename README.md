@@ -1,29 +1,31 @@
 # Ayush Nagras — Data Engineering & Backend Systems Portfolio
 
-[![Live Portfolio](https://img.shields.io/badge/Status-Live%20Production-10b981?style=for-the-badge&logo=apache-airflow&logoColor=white)](https://AyushNagras-07.github.io/port-folio)
+[![Live Portfolio](https://img.shields.io/badge/Live%20Site-GitHub%20Pages-10b981?style=for-the-badge&logo=apache-airflow&logoColor=white)](https://AyushNagras-07.github.io/port-folio)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0077b5?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/ayush-nagras-b726822a3)
 [![LeetCode](https://img.shields.io/badge/LeetCode-250%2B%20Solved-FFA116?style=for-the-badge&logo=leetcode&logoColor=white)](https://leetcode.com/wsBKTxARVI)
 
-A high-tech, cyber-minimalist portfolio website tailored for **Data Engineering** and **Backend Systems** roles. Engineered with interactive distributed data animations, an in-browser Apache Airflow DAG execution simulator, real-time telemetry metrics, and a CLI control console.
+A cyber-minimalist Data Engineering & Backend Systems portfolio featuring a HiDPI distributed data-stream mesh, 3D perspective card physics, staggered scroll-reveal animations, a dual-mode interactive DAG & failure-prediction simulator with a live SVG risk gauge, and an interactive CLI control console.
 
 ---
 
 ## 🛠️ Core Engineering Stack
 
-- **Data Engineering & Orchestration**: Apache Airflow, PySpark, Apache Spark, ETL Pipelines, Idempotent Loading, Data Validation
-- **Databases & Warehousing**: PostgreSQL, Parquet, MySQL, MariaDB, SQLite, MongoDB, Data Lake Architecture
-- **Cloud & Big Data**: AWS (S3, EC2, Lambda), Distributed Processing, Linux, Git / GitHub
-- **Backend & APIs**: Python, SQL, Django, Django REST Framework, Django ORM
-- **Frontend Architecture**: Modern HTML5, Canvas 2D Data Packets Engine, CSS3 Glassmorphism, Vanilla ES6+
+- **Data Engineering & Orchestration**: PySpark, Apache Spark, Apache Airflow, ETL Pipelines, Data Validation, Data Transformation, Parquet
+- **Databases & Warehousing**: PostgreSQL, MySQL, MariaDB, SQLite, MongoDB, Data Warehousing Concepts
+- **Cloud & Tools**: AWS (S3, EC2, Lambda, RDS), Git, Linux, Docker (Basics)
+- **Analytics & ML**: Pandas, NumPy, Scikit-learn, Sequential Models (GRU), Temporal Attention, Deep Learning
+- **Backend & Automation**: Python, SQL, Django, Django REST Framework, Django ORM, REST APIs, Custom MCP Servers
 
 ---
 
-## 🚀 Key Highlights & Impact Telemetry
+## 🚀 Key Highlights & Impact
 
-- **30k–40k+** Production Utility Accounts supported at Bynry Inc.
-- **150k+** Social & Utility records ingested, cleansed, and transformed
-- **-0.5s** Query latency reduction across high-traffic billing endpoints
-- **250+** Algorithmic problems solved across LeetCode, CodeChef, and HackerRank
+- **6 Months** Backend Engineering Internship at **Bynry Inc.** (May 2026 – November 2026)
+- **75–90+** QA-reported issues resolved during a 2-week production War Room & go-live stabilization
+- **Custom MCP Server** built to support Automation QA/testing workflows
+- **450 Pipeline Executions** modeled in the **Data Pipeline Failure Prediction System** (4-stage ETL + GRU & Temporal Attention + Streamlit)
+- **150+ Records / Batch** automated across **30+ Scheduled Runs** in the **Airflow-Based Producer–Consumer ETL Pipeline**
+- **250+** Algorithmic problems solved across LeetCode, CodeChef & HackerRank + **HackerRank SQL (Advanced)** & **Kaggle Advanced SQL**
 - **8.55 CGPA** at MIT Academy of Engineering, Pune (B.Tech E&TC, 2023–2027)
 
 ---
@@ -32,11 +34,11 @@ A high-tech, cyber-minimalist portfolio website tailored for **Data Engineering*
 
 ```text
 port-folio/
-├── index.html                # Main semantic application structure
-├── style.css                 # Cyber-minimalist design system & responsive styling
-├── script.js                 # Interactive DAG simulator, canvas engine & CLI console
+├── index.html                # Semantic portfolio layout, dual-mode simulator & projects
+├── style.css                 # Cyber-minimalist design system, 3D tilt & border-sweep animations
+├── script.js                 # Data stream canvas, scroll reveal, DAG simulator & CLI console
 ├── error.html                # Custom 404 pipeline exception page
-├── Ayush_Nagras_Resume.pdf   # Up-to-date Data Engineering resume
+├── Ayush_Nagras_Resume.pdf   # Resume PDF linked from navbar, hero & contact section
 └── README.md                 # Documentation
 ```
 
@@ -44,7 +46,7 @@ port-folio/
 
 ## 📬 Contact & Channels
 
-- **Email**: [ayushnagrascr@gmail.com](mailto:ayushnagrascr@gmail.com)
+- **Email**: [ayushnagras7@gmail.com](mailto:ayushnagras7@gmail.com)
 - **Phone**: +91 8668402958
 - **LinkedIn**: [ayush-nagras-b726822a3](https://www.linkedin.com/in/ayush-nagras-b726822a3)
 - **GitHub**: [@AyushNagras-07](https://github.com/AyushNagras-07)
