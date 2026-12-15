@@ -466,7 +466,7 @@ function initInteractiveTerminal() {
         'experience': 'cat experience',
 
         'projects': `Engineered Data Systems:
-  1. <strong style="color:#d8b4fe">MyDataHub — Medallion Lakehouse &amp; Grounded AI Platform</strong>
+  1. <a href="https://github.com/AyushNagras-07/MyDataHub" target="_blank" style="color:#d8b4fe; font-weight:700; text-decoration:underline;">MyDataHub — Medallion Lakehouse &amp; Grounded AI Platform</a>
      • Azure ADLS Gen2 (SHA-256 + Entra ID RBAC) + PostgreSQL OLTP (10 tables + audit)
      • Databricks Medallion: Bronze (_metadata) -&gt; Silver (11 DQ checks + Quarantine) -&gt; Gold (Streaks &amp; Time Travel)
      • Docker Airflow LocalExecutor + Read-Only SQL-Guarded Gemini AI + 90 automated tests

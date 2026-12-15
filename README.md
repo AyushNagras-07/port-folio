@@ -23,7 +23,7 @@ A cyber-minimalist Data Engineering & Backend Systems portfolio featuring a HiDP
 - **6 Months** Backend Engineering Internship at **Bynry Inc.** (May 2026 – November 2026)
 - **75–90+** QA-reported issues resolved during a 2-week production War Room & go-live stabilization
 - **Custom MCP Server** built to support Automation QA/testing workflows
-- **MyDataHub Medallion Lakehouse** — End-to-end platform combining PostgreSQL OLTP, Azure ADLS Gen2, Databricks Bronze/Silver/Gold + Quarantine, Dockerized Airflow, and SQL-guarded Gemini AI (`90` automated tests passing)
+- **[MyDataHub Medallion Lakehouse](https://github.com/AyushNagras-07/MyDataHub)** — End-to-end platform combining PostgreSQL OLTP, Azure ADLS Gen2, Databricks Bronze/Silver/Gold + Quarantine, Dockerized Airflow, and SQL-guarded Gemini AI (`90` automated tests passing)
 - **150+ Records / Batch** automated across **30+ Scheduled Runs** in the **Airflow-Based Producer–Consumer ETL Pipeline**
 - **250+** Algorithmic problems solved across LeetCode, CodeChef & HackerRank + **HackerRank SQL (Advanced)** & **Kaggle Advanced SQL**
 - **8.55 CGPA** at MIT Academy of Engineering, Pune (B.Tech E&TC, 2023–2027)
