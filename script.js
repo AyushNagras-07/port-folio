@@ -1,7 +1,7 @@
 /**
  * AYUSH NAGRAS — DATA ENGINEERING & BACKEND SYSTEMS PORTFOLIO
  * Interactive data stream mesh, 3D tilt physics, scroll reveal,
- * dual-mode DAG simulator with GRU risk gauge & CLI control console
+ * dual-mode Lakehouse & DAG simulator with SVG quality gauge & CLI control console
  */
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -365,12 +365,12 @@ function initTypewriter() {
     if (!target) return;
 
     const phrases = [
-        "Predicting ETL Failures with GRU + Temporal Attention (450 Runs)",
+        "MyDataHub: Azure ADLS Gen2 + Databricks Delta Medallion Lakehouse",
         "6 Months Backend Eng Experience @ Bynry Inc. (Django & PostgreSQL)",
-        "Orchestrating Producer–Consumer DAGs in Apache Airflow",
-        "Date-Partitioned AWS S3 Lakes & PySpark Schema Validation",
+        "Grounded AI Gold Analytics with Read-Only SQL Guard & Citations",
+        "Orchestrating Producer–Consumer & Medallion DAGs in Apache Airflow",
         "Built Custom MCP Server for QA Automation & 75–90+ War Room Fixes",
-        "250+ Algorithmic Challenges Solved • HackerRank SQL Advanced"
+        "90 Automated ETL & Postgres Integration Tests • HackerRank SQL Adv."
     ];
 
     let phraseIndex = 0;
@@ -422,10 +422,10 @@ function initInteractiveTerminal() {
         'help': `Available system commands:
   • <span class="json-key">whoami</span>       : Profile overview &amp; academic credentials
   • <span class="json-key">experience</span>   : 6-month internship @ Bynry Inc. (May – Nov 2026)
-  • <span class="json-key">projects</span>     : Failure Prediction System &amp; Producer–Consumer ETL
-  • <span class="json-key">predict</span>      : Run GRU + Temporal Attention failure telemetry check
+  • <span class="json-key">projects</span>     : MyDataHub Lakehouse &amp; Producer–Consumer ETL
+  • <span class="json-key">lakehouse</span>    : Inspect MyDataHub Bronze/Silver/Gold + SQL Guard
   • <span class="json-key">airflow</span>      : Show active Airflow DAG orchestration status
-  • <span class="json-key">skills</span>       : Technical stack (PySpark, Airflow, AWS, Docker, ML)
+  • <span class="json-key">skills</span>       : Technical stack (Databricks, Azure, AWS, PySpark, Airflow)
   • <span class="json-key">metrics</span>      : Quantitative impact summary
   • <span class="json-key">contact</span>      : Direct email, phone &amp; LinkedIn channels
   • <span class="json-key">resume</span>       : Open / download latest resume PDF
@@ -442,10 +442,10 @@ function initInteractiveTerminal() {
 
         'cat skills': `<div class="term-json">{
   <span class="json-key">"Programming"</span>: [<span class="json-val">"Python"</span>, <span class="json-val">"SQL"</span>, <span class="json-val">"JavaScript (Basics)"</span>],
-  <span class="json-key">"Data Engineering"</span>: [<span class="json-val">"PySpark"</span>, <span class="json-val">"Apache Spark"</span>, <span class="json-val">"Apache Airflow"</span>, <span class="json-val">"ETL Pipelines"</span>, <span class="json-val">"Parquet"</span>],
+  <span class="json-key">"Data Engineering"</span>: [<span class="json-val">"PySpark"</span>, <span class="json-val">"Databricks Delta Lake"</span>, <span class="json-val">"Apache Airflow"</span>, <span class="json-val">"Unity Catalog"</span>, <span class="json-val">"Parquet"</span>],
   <span class="json-key">"Databases"</span>: [<span class="json-val">"PostgreSQL"</span>, <span class="json-val">"MySQL"</span>, <span class="json-val">"MariaDB"</span>, <span class="json-val">"SQLite"</span>, <span class="json-val">"MongoDB"</span>],
-  <span class="json-key">"Cloud &amp; Tools"</span>: [<span class="json-val">"AWS (S3, EC2, Lambda, RDS)"</span>, <span class="json-val">"Git"</span>, <span class="json-val">"Linux"</span>, <span class="json-val">"Docker (Basics)"</span>],
-  <span class="json-key">"Analytics &amp; ML"</span>: [<span class="json-val">"Pandas"</span>, <span class="json-val">"NumPy"</span>, <span class="json-val">"Scikit-learn"</span>, <span class="json-val">"GRU"</span>, <span class="json-val">"Temporal Attention"</span>],
+  <span class="json-key">"Cloud &amp; DevOps"</span>: [<span class="json-val">"Azure ADLS Gen2"</span>, <span class="json-val">"Entra ID RBAC"</span>, <span class="json-val">"AWS (S3, EC2, Lambda, RDS)"</span>, <span class="json-val">"Docker"</span>, <span class="json-val">"Linux"</span>],
+  <span class="json-key">"Analytics &amp; AI"</span>: [<span class="json-val">"Pandas"</span>, <span class="json-val">"NumPy"</span>, <span class="json-val">"Scikit-learn"</span>, <span class="json-val">"Grounded Gemini AI"</span>, <span class="json-val">"Read-Only SQL Guard"</span>],
   <span class="json-key">"Backend"</span>: [<span class="json-val">"Django"</span>, <span class="json-val">"Django REST Framework"</span>, <span class="json-val">"Django ORM"</span>, <span class="json-val">"Custom MCP Server"</span>]
 }</div>`,
 
@@ -466,31 +466,31 @@ function initInteractiveTerminal() {
         'experience': 'cat experience',
 
         'projects': `Engineered Data Systems:
-  1. <strong style="color:#d8b4fe">Data Pipeline Failure Prediction System</strong>
-     • 4-Stage ETL: REST API -&gt; Date-partitioned AWS S3 -&gt; PySpark Validation -&gt; PostgreSQL
-     • 450 pipeline executions processed with sliding-window &amp; leakage-aware scaling
-     • GRU + Temporal Attention failure probability &amp; Streamlit diagnostics dashboard
+  1. <strong style="color:#d8b4fe">MyDataHub — Medallion Lakehouse &amp; Grounded AI Platform</strong>
+     • Azure ADLS Gen2 (SHA-256 + Entra ID RBAC) + PostgreSQL OLTP (10 tables + audit)
+     • Databricks Medallion: Bronze (_metadata) -&gt; Silver (11 DQ checks + Quarantine) -&gt; Gold (Streaks &amp; Time Travel)
+     • Docker Airflow LocalExecutor + Read-Only SQL-Guarded Gemini AI + 90 automated tests
   2. <strong style="color:var(--cyan-primary)">Airflow-Based Producer–Consumer ETL Pipeline</strong>
      • Automated API -&gt; AWS S3 ingestion (150+ records/batch across 30+ scheduled runs)
      • PySpark &amp; Pandas validation, DAG retries &amp; idempotent PostgreSQL loading`,
 
         'pipelines': 'projects',
 
-        'predict risk': `<div style="color:#d8b4fe; margin:6px 0;">
-  [MODEL: GRU + Temporal Attention | Dataset: 450 Runs]
-  • Sliding Window       : 10 sequential pipeline runs
-  • Leakage Check        : Chronological split verified (PASS)
-  • Predicted Fail Risk  : <span style="color:var(--emerald-primary); font-weight:700;">4.8% (LOW RISK)</span>
-  • Top Subsystem Watch  : Spark Shuffle Memory (Nominal)
-  • Remediation Status   : No action required — SLA healthy.
+        'lakehouse status': `<div style="color:#d8b4fe; margin:6px 0;">
+  [LAKEHOUSE: MyDataHub | Azure ADLS Gen2 + Databricks Unity Catalog]
+  • Bronze Layer         : 01_bronze_ingest (left_anti snapshot OK)
+  • Silver + Quarantine  : 02_silver_transform (11 DQ checks PASS, MERGE INTO OK)
+  • Gold Analytics       : 03_gold_analytics (7d rolling + Time Travel ready)
+  • Grounded AI Guard    : SELECT-only Gold allowlist • PII blocked • LIMIT &lt;= 100
+  • Test Suite           : <span style="color:var(--emerald-primary); font-weight:700;">90 / 90 PASSING (84 unit + 6 Postgres integration)</span>
 </div>`,
 
-        'predict': 'predict risk',
+        'lakehouse': 'lakehouse status',
 
         'airflow status': `<div style="color:var(--emerald-primary); margin:6px 0;">
-  [DAG: failure_prediction_4stage_etl]  STATUS: SUCCESS (450 runs indexed)
+  [DAG: mydatahub_daily_pipeline]      STATUS: SUCCESS (ADLS + Postgres + 3-Task Databricks Job)
   [DAG: producer_consumer_batch_etl]   STATUS: SUCCESS (30+ scheduled runs)
-  [DAG: s3_partitioned_validation]     STATUS: HEALTHY (Idempotent Upsert OK)
+  [EXECUTOR: Docker LocalExecutor]     STATUS: HEALTHY (Idempotent Upsert OK)
   All Airflow scheduler workers online.
 </div>`,
 
@@ -499,7 +499,7 @@ function initInteractiveTerminal() {
         'metrics': `Key Engineering Metrics:
   • <span class="json-key">Internship</span>     : 6 Months Backend Engineering @ Bynry Inc.
   • <span class="json-key">War Room QA</span>    : 75–90+ Production Issues Resolved
-  • <span class="json-key">ML Telemetry</span>   : 450 Pipeline Executions Analyzed
+  • <span class="json-key">Lakehouse QA</span>   : 90 Automated Tests (84 Unit + 6 Live Postgres)
   • <span class="json-key">Batch ETL</span>      : 150+ Recs/Batch across 30+ Scheduled Runs
   • <span class="json-key">DSA &amp; SQL</span>      : 250+ Problems Solved &amp; HackerRank SQL Advanced
   • <span class="json-key">Academics</span>      : 8.55 CGPA @ MITAOE Pune`,
@@ -677,15 +677,15 @@ function initPipelineSimulator() {
     const lineEls = [1, 2, 3, 4].map((i) => document.getElementById(`line-${i}`));
 
     const modes = {
-        prediction: {
-            labels: ['1. REST Telemetry', '2. Partitioned S3', '3. PySpark Engine', '4. PostgreSQL', '5. Risk Monitor'],
-            techs: ['API Ingestion • Logs', 'Date-Partitioned Lake', 'Windowing • Validation', 'Idempotent Warehouse', 'GRU + Attention • UI'],
-            icons: ['fa-cloud-arrow-down', 'fa-brands fa-aws', 'fa-fire-flame-curved', 'fa-database', 'fa-shield-halved'],
-            conns: ['Raw Stream', 'Schema Check', 'Warehouse Load', 'GRU Inference'],
-            initBadges: ['Ready', 'Standby', 'Idle', 'Connected', 'Watching'],
-            gaugeTitle: 'FAILURE PROBABILITY',
-            gaugeTag: 'GRU + Attention',
-            idleLog: 'Airflow Scheduler active. 450 historical execution telemetry records indexed. Click "Trigger Run" to simulate.'
+        lakehouse: {
+            labels: ['1. ADLS Gen2', '2. Postgres OLTP', '3. Bronze Delta', '4. Silver + Quar.', '5. Gold + AI'],
+            techs: ['SHA-256 • Entra RBAC', '10 Tables • Audit Logs', 'Unity Catalog • Lineage', 'MERGE INTO • Dedup', 'Time Travel • Gemini'],
+            icons: ['fa-cloud-arrow-up', 'fa-database', 'fa-cubes', 'fa-filter-circle-dollar', 'fa-sparkles'],
+            conns: ['Airflow Sync', 'Volume Sync', '11 DQ Checks', 'SQL Guard'],
+            initBadges: ['Ready', 'Standby', 'Idle', 'Standby', 'Protected'],
+            gaugeTitle: 'DATA QUALITY SCORE',
+            gaugeTag: '11 DQ Rules',
+            idleLog: 'Docker Airflow LocalExecutor ready. MyDataHub Lakehouse (ADLS Gen2 + Databricks Medallion) standing by. Click "Trigger Run".'
         },
         etl: {
             labels: ['1. External APIs', '2. Airflow DAG', '3. AWS S3 Lake', '4. PySpark + Pandas', '5. PostgreSQL'],
@@ -699,7 +699,7 @@ function initPipelineSimulator() {
         }
     };
 
-    let currentMode = 'prediction';
+    let currentMode = 'lakehouse';
     let isRunning = false;
     let timeouts = [];
 
@@ -784,83 +784,83 @@ function initPipelineSimulator() {
         isRunning = true;
         if (triggerBtn) triggerBtn.disabled = true;
 
-        if (currentMode === 'prediction') {
-            runPredictionSimulation();
+        if (currentMode === 'lakehouse') {
+            runLakehouseSimulation();
         } else {
             runEtlSimulation();
         }
     }
 
-    function runPredictionSimulation() {
-        if (statusText) statusText.textContent = 'RUNNING: 4-STAGE FAILURE PREDICTION ETL + GRU INFERENCE';
-        addLog('INFO', 'Initiating DAG `failure_prediction_4stage_etl` (Run #451)...');
-        updateGauge(18.5, 'Scanning Telemetry', '#38bdf8', 'REST Ingestion');
+    function runLakehouseSimulation() {
+        if (statusText) statusText.textContent = 'RUNNING: MYDATAHUB AIRFLOW DAG → AZURE ADLS → DATABRICKS MEDALLION';
+        addLog('INFO', 'Triggering Airflow DAG `mydatahub_daily_pipeline` (Docker LocalExecutor)...');
+        updateGauge(20.0, 'SHA-256 Upload', '#38bdf8', 'Azure ADLS Gen2');
 
         nodeEls[0].classList.add('processing-node');
-        badgeEls[0].textContent = 'Ingesting';
-        addLog('INFO', 'Stage 1: Fetching execution telemetry logs from Airflow REST API...');
+        badgeEls[0].textContent = 'Hashing JSON';
+        addLog('INFO', 'Stage 1: Computing SHA-256 digests & uploading raw daily JSON to ADLS Gen2 via Entra ID RBAC...');
 
         timeouts.push(setTimeout(() => {
             nodeEls[0].classList.remove('processing-node');
             nodeEls[0].classList.add('active-node');
-            badgeEls[0].textContent = '450 Runs Synced';
+            badgeEls[0].textContent = 'ADLS Synced';
             lineEls[0].classList.add('transmitting');
-            addLog('SUCCESS', 'Stage 1 OK: Chronological telemetry payload staged.');
+            addLog('SUCCESS', 'Stage 1 OK: Idempotent ADLS Gen2 upload complete (unchanged files skipped).');
 
             nodeEls[1].classList.add('processing-node');
-            badgeEls[1].textContent = 'Partitioning';
-            updateGauge(14.0, 'S3 Partitioning', '#38bdf8', 'AWS S3 Lake');
-            addLog('INFO', 'Stage 2: Writing date-partitioned raw batches to AWS S3...');
+            badgeEls[1].textContent = 'ON CONFLICT';
+            updateGauge(45.0, 'OLTP Upsert', '#38bdf8', 'PostgreSQL OLTP');
+            addLog('INFO', 'Stage 2: Upserting 10-table PostgreSQL OLTP schema & committing independent `pipeline_runs` audit...');
         }, 1050));
 
         timeouts.push(setTimeout(() => {
             lineEls[0].classList.remove('transmitting');
             nodeEls[1].classList.remove('processing-node');
             nodeEls[1].classList.add('active-node');
-            badgeEls[1].textContent = 'S3 Partitioned';
+            badgeEls[1].textContent = 'OLTP Ready';
 
             lineEls[1].classList.add('transmitting');
             nodeEls[2].classList.add('processing-node');
-            badgeEls[2].textContent = 'Windowing';
-            updateGauge(27.4, 'Evaluating Drift', '#f59e0b', 'PySpark Validation');
-            addLog('WARN', 'Stage 3: PySpark detected elevated latency variance in historical window; applying leakage-aware scaling...');
+            badgeEls[2].textContent = 'Bronze Ingest';
+            updateGauge(65.0, 'Delta Lineage', '#38bdf8', 'Bronze Delta');
+            addLog('INFO', 'Stage 3: Syncing Unity Catalog Volume & running `01_bronze_ingest` with `left_anti` idempotency...');
         }, 2200));
 
         timeouts.push(setTimeout(() => {
-            addLog('SUCCESS', 'Stage 3 OK: PySpark schema validation & sliding-window sequences built (0 nulls leaked).');
+            addLog('SUCCESS', 'Stage 3 OK: Bronze Delta committed with `_metadata` lineage & schema evolution.');
             lineEls[1].classList.remove('transmitting');
             nodeEls[2].classList.remove('processing-node');
             nodeEls[2].classList.add('active-node');
-            badgeEls[2].textContent = 'Features Ready';
+            badgeEls[2].textContent = 'Bronze OK';
 
             lineEls[2].classList.add('transmitting');
             nodeEls[3].classList.add('processing-node');
-            badgeEls[3].textContent = 'Loading DB';
-            updateGauge(9.6, 'Warehouse Sync', '#38bdf8', 'PostgreSQL');
-            addLog('INFO', 'Stage 4: Committing validated feature vectors & telemetry to PostgreSQL warehouse...');
+            badgeEls[3].textContent = '11 DQ Checks';
+            updateGauge(88.5, 'Quarantine Audit', '#f59e0b', 'Silver + Quarantine');
+            addLog('WARN', 'Stage 4: `02_silver_transform` flagged 1 malformed row -> routed to `quarantine_daily_logs`; clean rows merged via `MERGE INTO`.');
         }, 3550));
 
         timeouts.push(setTimeout(() => {
             lineEls[2].classList.remove('transmitting');
             nodeEls[3].classList.remove('processing-node');
             nodeEls[3].classList.add('active-node');
-            badgeEls[3].textContent = 'Loaded OK';
+            badgeEls[3].textContent = 'Merged OK';
 
             lineEls[3].classList.add('transmitting');
             nodeEls[4].classList.add('processing-node');
-            badgeEls[4].textContent = 'Scoring Risk';
-            addLog('INFO', 'Stage 5: Running GRU + Temporal Attention inference & updating Streamlit dashboard...');
+            badgeEls[4].textContent = 'Gold + Guard';
+            addLog('INFO', 'Stage 5: Refreshing Gold streaks/rolling windows & verifying SQL Guard (`SELECT`-only, Gold allowlist)...');
         }, 4800));
 
         timeouts.push(setTimeout(() => {
             lineEls[3].classList.remove('transmitting');
             nodeEls[4].classList.remove('processing-node');
             nodeEls[4].classList.add('active-node');
-            badgeEls[4].textContent = '4.8% (LOW)';
+            badgeEls[4].textContent = 'AI Ready';
 
-            updateGauge(4.8, 'LOW FAILURE RISK', '#10b981', 'All Subsystems Healthy');
-            if (statusText) statusText.textContent = 'COMPLETED: FAILURE RISK 4.8% (LOW) — STREAMLIT UPDATED';
-            addLog('SUCCESS', '=== PREDICTION COMPLETE: Failure Probability 4.8% (LOW). Remediation: None required. ===');
+            updateGauge(100.0, '11/11 DQ PASSED', '#10b981', 'Gold + SQL Guard Live');
+            if (statusText) statusText.textContent = 'COMPLETED: MYDATAHUB MEDALLION GREEN — GOLD & AI READY';
+            addLog('SUCCESS', '=== MYDATAHUB RUN COMPLETE: Bronze -> Silver (Quarantine) -> Gold synced. SQL Guard active. ===');
             if (triggerBtn) triggerBtn.disabled = false;
             isRunning = false;
         }, 6050));

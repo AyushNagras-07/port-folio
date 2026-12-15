@@ -1757,6 +1757,14 @@ body {
 
 .ph-item i { color: var(--cyan-primary); font-size: 0.8rem; margin-top: 4px; flex-shrink: 0; }
 .ph-item strong { color: #ffffff; }
+.ph-item code {
+    font-family: var(--font-mono);
+    font-size: 0.84em;
+    color: var(--cyan-primary);
+    background: rgba(56, 189, 248, 0.1);
+    padding: 1px 5px;
+    border-radius: 4px;
+}
 
 .project-metrics-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0; }
 

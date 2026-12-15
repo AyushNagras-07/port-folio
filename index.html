@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Ayush Nagras | Data Engineer & Backend Systems</title>
-    <meta name="description" content="Portfolio of Ayush Nagras — Data Engineering-focused engineer with 6 months of Backend Engineering internship experience, building ETL pipelines, failure-prediction telemetry systems, and distributed workflows (PySpark, Apache Airflow, PostgreSQL, AWS).">
+    <meta name="description" content="Portfolio of Ayush Nagras — Data Engineering-focused engineer with 6 months of Backend Engineering internship experience, building Medallion Lakehouses (MyDataHub), ETL pipelines, and distributed workflows (Databricks, Azure ADLS Gen2, PySpark, Apache Airflow, PostgreSQL, AWS).">
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%2307090e' stroke='%2338bdf8' stroke-width='2'/%3E%3Cpath d='M16 6 L26 23 L6 23 Z' fill='none' stroke='%2310b981' stroke-width='2.2' stroke-linejoin='round'/%3E%3Ccircle cx='16' cy='14' r='3.2' fill='%2338bdf8'/%3E%3C/svg%3E">
     <meta name="theme-color" content="#07090e">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -75,11 +75,11 @@
                     </div>
 
                     <h1 class="hero-title reveal-hero" style="--d: 0.15s">
-                        Architecting <span class="gradient-text animated-gradient">Resilient ETL</span> &amp; <span class="gradient-text-alt">Predictive Data</span> Systems
+                        Architecting <span class="gradient-text animated-gradient">Resilient ETL</span> &amp; <span class="gradient-text-alt">Medallion Lakehouse</span> Systems
                     </h1>
 
                     <p class="hero-subtitle reveal-hero" style="--d: 0.25s">
-                        Hi, I'm <strong class="text-highlight">Ayush Nagras</strong>. A Data Engineering-focused B.Tech engineer with <strong class="text-highlight">6 months of Backend Engineering internship experience</strong> building scalable ETL pipelines and distributed workflows using <strong class="tech-tag">Python</strong>, <strong class="tech-tag">PySpark</strong>, <strong class="tech-tag">Apache Airflow</strong>, <strong class="tech-tag">PostgreSQL</strong>, and <strong class="tech-tag">AWS</strong>.
+                        Hi, I'm <strong class="text-highlight">Ayush Nagras</strong>. A Data Engineering-focused B.Tech engineer with <strong class="text-highlight">6 months of Backend Engineering internship experience</strong> building Medallion Lakehouses, scalable ETL pipelines, and distributed workflows using <strong class="tech-tag">PySpark</strong>, <strong class="tech-tag">Databricks Delta</strong>, <strong class="tech-tag">Apache Airflow</strong>, <strong class="tech-tag">PostgreSQL</strong>, <strong class="tech-tag">Azure ADLS</strong>, and <strong class="tech-tag">AWS</strong>.
                     </p>
 
                     <div class="typewriter-container reveal-hero" style="--d: 0.35s">
@@ -144,21 +144,21 @@
   <span class="json-key">"engineer"</span>: <span class="json-val">"Ayush Nagras"</span>,
   <span class="json-key">"education"</span>: <span class="json-val">"B.Tech (E&TC) @ MITAOE | CGPA: 8.55"</span>,
   <span class="json-key">"experience"</span>: <span class="json-val">"6 Months Backend Eng Intern @ Bynry Inc."</span>,
-  <span class="json-key">"flagship_ml"</span>: <span class="json-val">"Pipeline Failure Predictor (GRU + Attention)"</span>,
-  <span class="json-key">"core_stack"</span>: [<span class="json-val">"Python"</span>, <span class="json-val">"PySpark"</span>, <span class="json-val">"Airflow"</span>, <span class="json-val">"PostgreSQL"</span>, <span class="json-val">"AWS"</span>],
+  <span class="json-key">"flagship_lakehouse"</span>: <span class="json-val">"MyDataHub (Azure ADLS Gen2 + Databricks Delta)"</span>,
+  <span class="json-key">"core_stack"</span>: [<span class="json-val">"PySpark"</span>, <span class="json-val">"Airflow"</span>, <span class="json-val">"Delta Lake"</span>, <span class="json-val">"PostgreSQL"</span>, <span class="json-val">"AWS / Azure"</span>],
   <span class="json-key">"status"</span>: <span class="json-val">"SEEKING_DATA_ENGINEERING_ROLES"</span>
 }</div>
                             <div id="term-history"></div>
                             <div class="term-input-row">
                                 <span class="term-prompt">ayush@node-01:~$</span>
-                                <input type="text" id="term-input" class="term-input" autocomplete="off" spellcheck="false" placeholder="Try 'airflow', 'predict', 'experience', 'skills', 'help'...">
+                                <input type="text" id="term-input" class="term-input" autocomplete="off" spellcheck="false" placeholder="Try 'lakehouse', 'airflow', 'experience', 'skills', 'help'...">
                             </div>
                         </div>
 
                         <div class="terminal-chips">
                             <span class="chip-label">Quick Commands:</span>
+                            <button class="term-chip" data-cmd="lakehouse status">lakehouse status</button>
                             <button class="term-chip" data-cmd="airflow status">airflow status</button>
-                            <button class="term-chip" data-cmd="predict risk">predict risk</button>
                             <button class="term-chip" data-cmd="cat experience">cat experience</button>
                             <button class="term-chip" data-cmd="cat skills">cat skills</button>
                             <button class="term-chip" data-cmd="clear">clear</button>
@@ -182,10 +182,10 @@
 
                     <div class="metric-card reveal-on-scroll" data-tilt-3d style="--delay: 0.08s">
                         <div class="card-glow"></div>
-                        <div class="metric-icon"><i class="fa-solid fa-chart-area"></i></div>
-                        <div class="metric-number" data-target="450" data-suffix="">450</div>
-                        <div class="metric-label">Pipeline Runs Modeled</div>
-                        <div class="metric-detail">Failure Prediction GRU Telemetry</div>
+                        <div class="metric-icon"><i class="fa-solid fa-vial-circle-check"></i></div>
+                        <div class="metric-number" data-target="90" data-suffix="">90</div>
+                        <div class="metric-label">Automated Pipeline Tests</div>
+                        <div class="metric-detail">MyDataHub: 84 Unit + 6 Postgres</div>
                     </div>
 
                     <div class="metric-card reveal-on-scroll" data-tilt-3d style="--delay: 0.16s">
@@ -222,7 +222,7 @@
                     <span class="section-tag"><i class="fa-solid fa-microchip"></i> SYSTEM ARCHITECTURE</span>
                     <h2 class="section-title">Engineering Reliable Data Foundations</h2>
                     <p class="section-desc">
-                        Combining 6 months of production backend experience with predictive ETL orchestration, PySpark transformations, and deep-learning pipeline monitoring.
+                        Combining 6 months of production backend experience with Medallion Lakehouse architecture (Azure ADLS Gen2 + Databricks Delta), Airflow orchestration, and grounded AI analytics.
                     </p>
                 </div>
 
@@ -240,10 +240,10 @@
 
                         <div class="about-highlights-list">
                             <div class="highlight-item">
-                                <i class="fa-solid fa-shield-halved"></i>
+                                <i class="fa-solid fa-layer-group"></i>
                                 <div>
-                                    <strong>Predictive Pipeline Observability</strong>
-                                    <span>Built a 4-stage ETL &amp; GRU + Temporal Attention system analyzing 450 runs to forecast failure probabilities before SLA breaches.</span>
+                                    <strong>Databricks Medallion &amp; Azure Lakehouse</strong>
+                                    <span>Built MyDataHub with ADLS Gen2 (Entra ID RBAC), Bronze/Silver/Gold Delta tables, 11 DQ Quarantine checks, and a read-only SQL-guarded AI analytics layer.</span>
                                 </div>
                             </div>
                             <div class="highlight-item">
@@ -320,10 +320,10 @@
 
                                 <div class="cap-item">
                                     <div class="cap-header">
-                                        <span>Cloud, Docker &amp; ML Telemetry (AWS S3/RDS, GRU, Scikit-learn)</span>
-                                        <span>88%</span>
+                                        <span>Cloud, Lakehouse &amp; Docker (Azure ADLS, Databricks, AWS)</span>
+                                        <span>90%</span>
                                     </div>
-                                    <div class="cap-bar"><div class="cap-progress" data-width="88%"></div></div>
+                                    <div class="cap-bar"><div class="cap-progress" data-width="90%"></div></div>
                                 </div>
                             </div>
 
@@ -364,9 +364,9 @@
                                     <span>Partitioned AWS S3 &amp; Parquet storage for fast reads</span>
                                 </div>
                                 <div class="principle-pill">
-                                    <i class="fa-solid fa-brain"></i>
-                                    <strong>Predictive Ops</strong>
-                                    <span>Sequence-aware failure telemetry before runs break</span>
+                                    <i class="fa-solid fa-shield-halved"></i>
+                                    <strong>Quarantine &amp; SQL Guard</strong>
+                                    <span>11 DQ checks route bad rows + read-only AI Gold allowlist</span>
                                 </div>
                             </div>
                         </div>
@@ -478,9 +478,9 @@
             <div class="container">
                 <div class="section-header reveal-on-scroll">
                     <span class="section-tag"><i class="fa-solid fa-network-wired"></i> INTERACTIVE ARCHITECTURE</span>
-                    <h2 class="section-title">Live Data Pipeline &amp; Failure-Risk Simulator</h2>
+                    <h2 class="section-title">Live Data Pipeline &amp; Lakehouse Simulator</h2>
                     <p class="section-desc">
-                        Switch between my <strong>Failure Prediction System</strong> and <strong>Producer–Consumer ETL DAG</strong>, then trigger an execution to watch real-time packet flow, PySpark validation, and GRU telemetry scoring.
+                        Switch between my <strong>MyDataHub Medallion Lakehouse</strong> and <strong>Producer–Consumer ETL DAG</strong>, then trigger an execution to watch real-time packet flow, DQ Quarantine checks, and Gold telemetry.
                     </p>
                 </div>
 
@@ -488,12 +488,12 @@
                     <div class="sim-toolbar">
                         <div class="sim-left">
                             <span class="sim-dot live-dot"></span>
-                            <span class="sim-status" id="pipeline-status-text">PIPELINE STANDBY: SELECT A DAG &amp; TRIGGER RUN</span>
+                            <span class="sim-status" id="pipeline-status-text">LAKEHOUSE STANDBY: SELECT A DAG &amp; TRIGGER RUN</span>
                         </div>
 
                         <div class="sim-mode-switcher" role="tablist" aria-label="Pipeline simulation mode">
-                            <button class="mode-btn active" id="mode-prediction" data-mode="prediction">
-                                <i class="fa-solid fa-brain"></i> Failure Prediction ETL
+                            <button class="mode-btn active" id="mode-lakehouse" data-mode="lakehouse">
+                                <i class="fa-solid fa-layer-group"></i> MyDataHub Medallion
                             </button>
                             <button class="mode-btn" id="mode-etl" data-mode="etl">
                                 <i class="fa-solid fa-wind"></i> Producer–Consumer DAG
@@ -514,9 +514,9 @@
                     <div class="pipeline-dag-view">
                         <!-- Node 1 -->
                         <div class="dag-node" id="node-1">
-                            <div class="node-icon" id="icon-1"><i class="fa-solid fa-cloud-arrow-down"></i></div>
-                            <div class="node-label" id="label-1">1. REST Telemetry</div>
-                            <div class="node-tech" id="tech-1">API Ingestion • Logs</div>
+                            <div class="node-icon" id="icon-1"><i class="fa-solid fa-cloud-arrow-up"></i></div>
+                            <div class="node-label" id="label-1">1. ADLS Gen2</div>
+                            <div class="node-tech" id="tech-1">SHA-256 • Entra RBAC</div>
                             <div class="node-badge" id="badge-1">Ready</div>
                         </div>
 
@@ -525,14 +525,14 @@
                                 <div class="dag-packet"></div>
                                 <div class="dag-packet packet-2"></div>
                             </div>
-                            <span class="connector-label" id="conn-1">Raw Stream</span>
+                            <span class="connector-label" id="conn-1">Airflow Sync</span>
                         </div>
 
                         <!-- Node 2 -->
                         <div class="dag-node" id="node-2">
-                            <div class="node-icon" id="icon-2"><i class="fa-brands fa-aws"></i></div>
-                            <div class="node-label" id="label-2">2. Partitioned S3</div>
-                            <div class="node-tech" id="tech-2">Date-Partitioned Lake</div>
+                            <div class="node-icon" id="icon-2"><i class="fa-solid fa-database"></i></div>
+                            <div class="node-label" id="label-2">2. Postgres OLTP</div>
+                            <div class="node-tech" id="tech-2">10 Tables • Audit Logs</div>
                             <div class="node-badge" id="badge-2">Standby</div>
                         </div>
 
@@ -541,14 +541,14 @@
                                 <div class="dag-packet"></div>
                                 <div class="dag-packet packet-2"></div>
                             </div>
-                            <span class="connector-label" id="conn-2">Schema Check</span>
+                            <span class="connector-label" id="conn-2">Volume Sync</span>
                         </div>
 
                         <!-- Node 3 -->
                         <div class="dag-node" id="node-3">
-                            <div class="node-icon" id="icon-3"><i class="fa-solid fa-fire-flame-curved"></i></div>
-                            <div class="node-label" id="label-3">3. PySpark Engine</div>
-                            <div class="node-tech" id="tech-3">Windowing • Validation</div>
+                            <div class="node-icon" id="icon-3"><i class="fa-solid fa-cubes"></i></div>
+                            <div class="node-label" id="label-3">3. Bronze Delta</div>
+                            <div class="node-tech" id="tech-3">Unity Catalog • Lineage</div>
                             <div class="node-badge" id="badge-3">Idle</div>
                         </div>
 
@@ -557,15 +557,15 @@
                                 <div class="dag-packet"></div>
                                 <div class="dag-packet packet-2"></div>
                             </div>
-                            <span class="connector-label" id="conn-3">Warehouse Load</span>
+                            <span class="connector-label" id="conn-3">11 DQ Checks</span>
                         </div>
 
                         <!-- Node 4 -->
                         <div class="dag-node" id="node-4">
-                            <div class="node-icon" id="icon-4"><i class="fa-solid fa-database"></i></div>
-                            <div class="node-label" id="label-4">4. PostgreSQL</div>
-                            <div class="node-tech" id="tech-4">Idempotent Warehouse</div>
-                            <div class="node-badge" id="badge-4">Connected</div>
+                            <div class="node-icon" id="icon-4"><i class="fa-solid fa-filter-circle-dollar"></i></div>
+                            <div class="node-label" id="label-4">4. Silver + Quar.</div>
+                            <div class="node-tech" id="tech-4">MERGE INTO • Dedup</div>
+                            <div class="node-badge" id="badge-4">Standby</div>
                         </div>
 
                         <div class="dag-connector">
@@ -573,19 +573,19 @@
                                 <div class="dag-packet"></div>
                                 <div class="dag-packet packet-2"></div>
                             </div>
-                            <span class="connector-label" id="conn-4">GRU Inference</span>
+                            <span class="connector-label" id="conn-4">SQL Guard</span>
                         </div>
 
                         <!-- Node 5 -->
                         <div class="dag-node" id="node-5">
-                            <div class="node-icon" id="icon-5"><i class="fa-solid fa-shield-halved"></i></div>
-                            <div class="node-label" id="label-5">5. Risk Monitor</div>
-                            <div class="node-tech" id="tech-5">GRU + Attention • UI</div>
-                            <div class="node-badge" id="badge-5">Watching</div>
+                            <div class="node-icon" id="icon-5"><i class="fa-solid fa-sparkles"></i></div>
+                            <div class="node-label" id="label-5">5. Gold + AI</div>
+                            <div class="node-tech" id="tech-5">Time Travel • Gemini</div>
+                            <div class="node-badge" id="badge-5">Protected</div>
                         </div>
                     </div>
 
-                    <!-- Telemetry Grid: Logs + Live Risk Gauge -->
+                    <!-- Telemetry Grid: Logs + Live Quality Gauge -->
                     <div class="sim-bottom-grid">
                         <div class="pipeline-telemetry">
                             <div class="telemetry-header">
@@ -593,14 +593,14 @@
                                 <span class="log-clear" id="clear-sim-logs">Clear Logs</span>
                             </div>
                             <div class="telemetry-log-window" id="sim-log-stream">
-                                <div class="sim-log-row"><span class="log-time">[SYSTEM]</span> Airflow Scheduler active. 450 historical execution telemetry records indexed. Click 'Trigger Run' to simulate.</div>
+                                <div class="sim-log-row"><span class="log-time">[SYSTEM]</span> Docker Airflow LocalExecutor ready. MyDataHub Lakehouse (ADLS Gen2 + Databricks Medallion) standing by. Click 'Trigger Run'.</div>
                             </div>
                         </div>
 
                         <div class="risk-gauge-panel" id="risk-gauge-panel">
                             <div class="gauge-header">
-                                <span><i class="fa-solid fa-gauge-high"></i> <span id="gauge-title">FAILURE PROBABILITY</span></span>
-                                <span class="gauge-model-tag" id="gauge-model-tag">GRU + Attention</span>
+                                <span><i class="fa-solid fa-gauge-high"></i> <span id="gauge-title">DATA QUALITY SCORE</span></span>
+                                <span class="gauge-model-tag" id="gauge-model-tag">11 DQ Rules</span>
                             </div>
                             <div class="svg-gauge-wrap">
                                 <svg class="risk-gauge-svg" viewBox="0 0 140 90">
@@ -626,68 +626,67 @@
             <div class="container">
                 <div class="section-header reveal-on-scroll">
                     <span class="section-tag"><i class="fa-solid fa-diagram-project"></i> ENGINEERED PIPELINES</span>
-                    <h2 class="section-title">Data Engineering &amp; Predictive Projects</h2>
+                    <h2 class="section-title">Data Engineering &amp; Lakehouse Projects</h2>
                     <p class="section-desc">
-                        End-to-end ETL architectures and sequence-aware pipeline reliability systems built with Airflow, PySpark, AWS S3, PostgreSQL, and Deep Learning.
+                        Production-style Medallion Lakehouses, cloud ETL pipelines, and grounded AI analytics systems built with Databricks Delta Lake, Azure ADLS Gen2, Airflow, PySpark, AWS S3, and PostgreSQL.
                     </p>
                 </div>
 
                 <div class="projects-grid projects-grid-2">
-                    <!-- Project 1: Data Pipeline Failure Prediction System -->
+                    <!-- Project 1: MyDataHub -->
                     <div class="card glass-card project-card featured-project border-sweep-card reveal-on-scroll" data-tilt-3d>
                         <div class="card-glow"></div>
                         <div class="project-header">
-                            <div class="project-type-badge badge-violet"><i class="fa-solid fa-brain"></i> FLAGSHIP • PREDICTIVE DATA OPS</div>
-                            <a href="https://github.com/AyushNagras-07" target="_blank" rel="noopener noreferrer" class="project-external-link" title="View Source on GitHub">
+                            <div class="project-type-badge badge-violet"><i class="fa-solid fa-layer-group"></i> FLAGSHIP • MEDALLION LAKEHOUSE &amp; AI</div>
+                            <a href="https://github.com/AyushNagras-07/MyDataHub" target="_blank" rel="noopener noreferrer" class="project-external-link" title="View MyDataHub on GitHub">
                                 <i class="fa-brands fa-github"></i>
                             </a>
                         </div>
 
-                        <h3 class="project-title">Data Pipeline Failure Prediction System</h3>
+                        <h3 class="project-title">MyDataHub — Medallion Lakehouse &amp; Grounded AI Platform</h3>
                         <p class="project-summary">
-                            Designed a predictive monitoring system analyzing historical pipeline execution telemetry to estimate upcoming run failure probabilities and pinpoint probable failure subsystems before failures cascade.
+                            Built a production-style personal Data Engineering platform that ingests, validates, orchestrates, and analyzes daily metrics across a PostgreSQL OLTP store, Azure ADLS Gen2, a Databricks Delta Medallion Lakehouse, Dockerized Airflow, and a SQL-guarded Gemini AI layer.
                         </p>
 
                         <div class="project-highlights">
                             <div class="ph-item">
                                 <i class="fa-solid fa-check-circle"></i>
-                                <span><strong>Four-Stage ETL Architecture:</strong> Integrated REST API ingestion, date-partitioned AWS S3 data lake storage, PySpark schema validation, and PostgreSQL warehouse loading.</span>
+                                <span><strong>PostgreSQL OLTP &amp; Azure ADLS Gen2:</strong> Designed a 10-table vertical-partitioned PostgreSQL schema with single-transaction <code>ON CONFLICT</code> upserts and audit logs, paired with SHA-256 idempotent ADLS Gen2 uploads via Entra ID RBAC.</span>
                             </div>
                             <div class="ph-item">
                                 <i class="fa-solid fa-check-circle"></i>
-                                <span><strong>450 Pipeline Executions Modeled:</strong> Processed sequential time-series runs using chronological train/val/test splits, sliding-window sequence generation, and leakage-aware feature scaling.</span>
+                                <span><strong>Databricks Delta Medallion + Quarantine:</strong> Implemented Bronze (<code>_metadata</code> lineage, <code>left_anti</code> idempotency), Silver (11 DQ checks, Quarantine routing, <code>MERGE INTO</code>), and Gold (7-day rolling windows, habit streaks, Time Travel).</span>
                             </div>
                             <div class="ph-item">
                                 <i class="fa-solid fa-check-circle"></i>
-                                <span><strong>GRU + Temporal Attention Engine:</strong> Captured temporal degradation signals across pipeline stages using Python and PySpark preprocessing workflows for model-ready feature tensors.</span>
+                                <span><strong>Docker Airflow Orchestration:</strong> Orchestrated ADLS upload, parallel Postgres ETL &amp; Databricks Volume sync, and a 3-task Serverless Databricks Job via <code>databricks-sdk</code> using Dockerized Airflow <code>LocalExecutor</code>.</span>
                             </div>
                             <div class="ph-item">
                                 <i class="fa-solid fa-check-circle"></i>
-                                <span><strong>Streamlit Diagnostics Dashboard:</strong> Built interactive failure-risk monitoring, what-if parameter simulation, and execution-log diagnostics with actionable remediation recommendations.</span>
+                                <span><strong>Grounded AI + 90 Automated Tests:</strong> Built a read-only SQL Guard (Gold allowlist, <code>SELECT</code>-only, PII blocking, <code>LIMIT &lt;= 100</code>) powering cited Gemini answers over Gold tables, backed by 84 unit + 6 live Postgres tests.</span>
                             </div>
                         </div>
 
                         <div class="project-metrics-chips">
-                            <span class="p-chip"><i class="fa-solid fa-layer-group"></i> 4-Stage ETL</span>
-                            <span class="p-chip"><i class="fa-solid fa-chart-line"></i> 450 Pipeline Runs</span>
-                            <span class="p-chip"><i class="fa-solid fa-shield-halved"></i> Leakage-Aware Scaling</span>
+                            <span class="p-chip"><i class="fa-solid fa-layer-group"></i> Bronze / Silver / Gold</span>
+                            <span class="p-chip"><i class="fa-solid fa-vial-circle-check"></i> 90 Tests Passing</span>
+                            <span class="p-chip"><i class="fa-solid fa-shield-halved"></i> Read-Only SQL Guard</span>
                         </div>
 
                         <div class="project-tech-list">
-                            <span class="tech-item"><i class="fa-brands fa-python"></i> Python</span>
+                            <span class="tech-item"><i class="fa-solid fa-fire"></i> Databricks Delta</span>
+                            <span class="tech-item"><i class="fa-solid fa-cloud"></i> Azure ADLS Gen2</span>
                             <span class="tech-item"><i class="fa-solid fa-wind"></i> Apache Airflow</span>
-                            <span class="tech-item"><i class="fa-solid fa-fire"></i> PySpark</span>
                             <span class="tech-item"><i class="fa-solid fa-database"></i> PostgreSQL</span>
-                            <span class="tech-item"><i class="fa-brands fa-aws"></i> AWS S3</span>
-                            <span class="tech-item"><i class="fa-solid fa-brain"></i> GRU &amp; Temporal Attention</span>
-                            <span class="tech-item"><i class="fa-solid fa-display"></i> Streamlit</span>
+                            <span class="tech-item"><i class="fa-brands fa-docker"></i> Docker</span>
+                            <span class="tech-item"><i class="fa-solid fa-robot"></i> Gemini AI + SQL Guard</span>
                         </div>
 
                         <div class="project-footer">
-                            <a href="https://github.com/AyushNagras-07" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
+                            <a href="https://github.com/AyushNagras-07/MyDataHub" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
                                 <i class="fa-brands fa-github"></i> View on GitHub
                             </a>
-                            <span class="arch-badge">Time-Series Telemetry + ETL</span>
+                            <span class="arch-badge">ADLS Gen2 → Delta Medallion</span>
                         </div>
                     </div>
 
@@ -758,7 +757,7 @@
                     <span class="section-tag"><i class="fa-solid fa-server"></i> TECHNICAL STACK</span>
                     <h2 class="section-title">Core Engineering Capabilities</h2>
                     <p class="section-desc">
-                        Comprehensive capabilities spanning ETL orchestration, distributed processing, databases, cloud infrastructure, deep learning telemetry, and backend APIs.
+                        Comprehensive capabilities spanning Lakehouse engineering, ETL orchestration, distributed processing, cloud infrastructure, grounded AI analytics, and backend APIs.
                     </p>
                 </div>
 
@@ -770,16 +769,16 @@
                             <div class="cat-icon"><i class="fa-solid fa-wind"></i></div>
                             <div>
                                 <h3>Data Engineering</h3>
-                                <span class="cat-subtitle">Orchestration &amp; Distributed Compute</span>
+                                <span class="cat-subtitle">Lakehouse, Orchestration &amp; Spark</span>
                             </div>
                         </div>
                         <div class="skill-pills-wrap">
-                            <span class="skill-pill highlight"><i class="fa-solid fa-fire"></i> PySpark</span>
-                            <span class="skill-pill highlight"><i class="fa-solid fa-bolt"></i> Apache Spark</span>
+                            <span class="skill-pill highlight"><i class="fa-solid fa-fire"></i> PySpark &amp; Spark</span>
+                            <span class="skill-pill highlight"><i class="fa-solid fa-layer-group"></i> Databricks Delta Lake</span>
                             <span class="skill-pill highlight"><i class="fa-solid fa-wind"></i> Apache Airflow</span>
+                            <span class="skill-pill">Medallion Architecture</span>
                             <span class="skill-pill">ETL Pipelines</span>
-                            <span class="skill-pill">Data Validation</span>
-                            <span class="skill-pill">Data Transformation</span>
+                            <span class="skill-pill">Unity Catalog &amp; DQ</span>
                             <span class="skill-pill highlight"><i class="fa-solid fa-file-code"></i> Parquet</span>
                         </div>
                     </div>
@@ -808,20 +807,19 @@
                     <div class="card glass-card skill-cat-card reveal-on-scroll" data-tilt-3d>
                         <div class="card-glow"></div>
                         <div class="cat-icon-title">
-                            <div class="cat-icon"><i class="fa-brands fa-aws"></i></div>
+                            <div class="cat-icon"><i class="fa-solid fa-cloud"></i></div>
                             <div>
-                                <h3>Cloud &amp; Tools</h3>
-                                <span class="cat-subtitle">AWS Infrastructure &amp; DevOps</span>
+                                <h3>Cloud &amp; DevOps</h3>
+                                <span class="cat-subtitle">Azure, AWS &amp; Containerization</span>
                             </div>
                         </div>
                         <div class="skill-pills-wrap">
-                            <span class="skill-pill highlight"><i class="fa-brands fa-aws"></i> AWS S3</span>
-                            <span class="skill-pill highlight"><i class="fa-brands fa-aws"></i> AWS EC2</span>
-                            <span class="skill-pill highlight"><i class="fa-brands fa-aws"></i> AWS Lambda</span>
-                            <span class="skill-pill highlight"><i class="fa-solid fa-server"></i> AWS RDS</span>
+                            <span class="skill-pill highlight"><i class="fa-solid fa-cloud"></i> Azure ADLS Gen2</span>
+                            <span class="skill-pill highlight"><i class="fa-solid fa-user-shield"></i> Entra ID RBAC</span>
+                            <span class="skill-pill highlight"><i class="fa-brands fa-aws"></i> AWS (S3, EC2, Lambda, RDS)</span>
+                            <span class="skill-pill highlight"><i class="fa-brands fa-docker"></i> Docker &amp; Compose</span>
                             <span class="skill-pill"><i class="fa-brands fa-git-alt"></i> Git</span>
                             <span class="skill-pill"><i class="fa-brands fa-linux"></i> Linux</span>
-                            <span class="skill-pill"><i class="fa-brands fa-docker"></i> Docker (Basics)</span>
                         </div>
                     </div>
 
@@ -850,17 +848,17 @@
                         <div class="cat-icon-title">
                             <div class="cat-icon"><i class="fa-solid fa-brain"></i></div>
                             <div>
-                                <h3>Analytics &amp; ML</h3>
-                                <span class="cat-subtitle">Dataframes &amp; Sequence Modeling</span>
+                                <h3>Analytics &amp; AI</h3>
+                                <span class="cat-subtitle">DataFrames, ML &amp; Grounded LLMs</span>
                             </div>
                         </div>
                         <div class="skill-pills-wrap">
                             <span class="skill-pill highlight"><i class="fa-solid fa-table"></i> Pandas</span>
                             <span class="skill-pill highlight"><i class="fa-solid fa-square-root-variable"></i> NumPy</span>
                             <span class="skill-pill highlight"><i class="fa-solid fa-gears"></i> Scikit-learn</span>
-                            <span class="skill-pill">Sequential Models (GRU)</span>
+                            <span class="skill-pill highlight"><i class="fa-solid fa-shield-halved"></i> Read-Only SQL Guard</span>
+                            <span class="skill-pill">Grounded Gemini AI</span>
                             <span class="skill-pill">Deep Learning</span>
-                            <span class="skill-pill">Temporal Attention</span>
                         </div>
                     </div>
 
@@ -1036,7 +1034,7 @@
                                 <div class="r-icon"><i class="fa-solid fa-file-pdf"></i></div>
                                 <div>
                                     <h4>Download Latest Resume</h4>
-                                    <p>6-month Bynry internship, predictive ETL pipelines &amp; technical stack.</p>
+                                    <p>6-month Bynry internship, Medallion Lakehouse &amp; ETL stack.</p>
                                 </div>
                                 <a href="Ayush_Nagras_Resume.pdf" download="Ayush_Nagras_Resume.pdf" class="btn btn-primary btn-sm btn-shimmer">
                                     <i class="fa-solid fa-download"></i> Download PDF
@@ -1101,7 +1099,7 @@
                     <span class="brand-name">AYUSH NAGRAS</span>
                     <span class="brand-bracket">/&gt;</span>
                 </a>
-                <p class="footer-tagline">Architecting resilient ETL pipelines, failure-prediction telemetry, and scalable backend systems.</p>
+                <p class="footer-tagline">Architecting Medallion Lakehouses, resilient ETL pipelines, and scalable backend systems.</p>
             </div>
 
             <div class="footer-middle">
