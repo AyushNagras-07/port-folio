@@ -46,7 +46,7 @@ port-folio/
 
 ## 📬 Contact & Channels
 
-- **Email**: [ayushnagras7@gmail.com](mailto:ayushnagras7@gmail.com)
+- **Email**: [ayushnagrascr@gmail.com](mailto:ayushnagrascr@gmail.com)
 - **Phone**: +91 8668402958
 - **LinkedIn**: [ayush-nagras-b726822a3](https://www.linkedin.com/in/ayush-nagras-b726822a3)
 - **GitHub**: [@AyushNagras-07](https://github.com/AyushNagras-07)

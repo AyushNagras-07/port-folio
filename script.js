@@ -505,7 +505,7 @@ function initInteractiveTerminal() {
   • <span class="json-key">Academics</span>      : 8.55 CGPA @ MITAOE Pune`,
 
         'contact': `Direct Communication Channels:
-  • Email   : <a href="mailto:ayushnagras7@gmail.com" style="color:var(--cyan-primary)">ayushnagras7@gmail.com</a>
+  • Email   : <a href="mailto:ayushnagrascr@gmail.com" style="color:var(--cyan-primary)">ayushnagrascr@gmail.com</a>
   • Phone   : <a href="tel:+918668402958" style="color:var(--cyan-primary)">+91 8668402958</a>
   • LinkedIn: <a href="https://www.linkedin.com/in/ayush-nagras-b726822a3" target="_blank" style="color:var(--cyan-primary)">linkedin.com/in/ayush-nagras-b726822a3</a>
   • GitHub  : <a href="https://github.com/AyushNagras-07" target="_blank" style="color:var(--cyan-primary)">github.com/AyushNagras-07</a>
@@ -1035,13 +1035,13 @@ function initContactForm() {
 
         const mailSubject = encodeURIComponent(`[Portfolio] ${subject || 'Inquiry'} — from ${name}`);
         const mailBody = encodeURIComponent(`From: ${name} (${email})\n\n${message}`);
-        const mailtoUri = `mailto:ayushnagras7@gmail.com?subject=${mailSubject}&body=${mailBody}`;
+        const mailtoUri = `mailto:ayushnagrascr@gmail.com?subject=${mailSubject}&body=${mailBody}`;
 
         setTimeout(() => {
             submitBtn.classList.remove('is-transmitting');
             submitBtn.disabled = false;
             window.location.href = mailtoUri;
-            showFeedback('success', `Email draft prepared for ${name}! Your mail client is opening to send directly to ayushnagras7@gmail.com.`);
+            showFeedback('success', `Email draft prepared for ${name}! Your mail client is opening to send directly to ayushnagrascr@gmail.com.`);
             form.reset();
         }, 700);
     });
