@@ -81,14 +81,11 @@ function initDataStreamCanvas() {
         }
 
         draw() {
-            const r = this.isHub ? this.radius + Math.sin(this.pulsePhase) * 0.6 : this.radius;
+            const r = this.isHub ? this.radius + Math.sin(this.pulsePhase) * 0.5 : this.radius;
             ctx.beginPath();
             ctx.arc(this.x, this.y, r, 0, Math.PI * 2);
-            ctx.fillStyle = this.isHub ? '#10b981' : '#38bdf8';
-            ctx.shadowBlur = this.isHub ? 14 : 6;
-            ctx.shadowColor = this.isHub ? '#10b981' : '#38bdf8';
+            ctx.fillStyle = this.isHub ? 'rgba(5, 150, 105, 0.72)' : 'rgba(2, 132, 199, 0.55)';
             ctx.fill();
-            ctx.shadowBlur = 0;
         }
     }
 
@@ -97,8 +94,8 @@ function initDataStreamCanvas() {
             this.from = from;
             this.to = to;
             this.progress = 0;
-            this.speed = Math.random() * 0.016 + 0.008;
-            const palette = ['#38bdf8', '#10b981', '#a855f7'];
+            this.speed = Math.random() * 0.015 + 0.007;
+            const palette = ['#0284c7', '#059669', '#6366f1'];
             this.color = palette[Math.floor(Math.random() * palette.length)];
         }
 
@@ -110,12 +107,9 @@ function initDataStreamCanvas() {
             const x = this.from.x + (this.to.x - this.from.x) * this.progress;
             const y = this.from.y + (this.to.y - this.from.y) * this.progress;
             ctx.beginPath();
-            ctx.arc(x, y, 2.4, 0, Math.PI * 2);
+            ctx.arc(x, y, 2.3, 0, Math.PI * 2);
             ctx.fillStyle = this.color;
-            ctx.shadowBlur = 10;
-            ctx.shadowColor = this.color;
             ctx.fill();
-            ctx.shadowBlur = 0;
         }
     }
 
@@ -163,11 +157,11 @@ function initDataStreamCanvas() {
             for (let j = i + 1; j < nodes.length; j++) {
                 const dist = Math.hypot(nodes[i].x - nodes[j].x, nodes[i].y - nodes[j].y);
                 if (dist < 145) {
-                    const alpha = (1 - dist / 145) * 0.2;
+                    const alpha = (1 - dist / 145) * 0.16;
                     ctx.beginPath();
                     ctx.moveTo(nodes[i].x, nodes[i].y);
                     ctx.lineTo(nodes[j].x, nodes[j].y);
-                    ctx.strokeStyle = `rgba(56, 189, 248, ${alpha})`;
+                    ctx.strokeStyle = `rgba(2, 132, 199, ${alpha})`;
                     ctx.lineWidth = 1;
                     ctx.stroke();
                 }
